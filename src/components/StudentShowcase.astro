@@ -15,6 +15,15 @@
  */
 import { site } from '../config/site';
 
+interface Props {
+  /** When set, appends a service-area line (local relevance on zone pages). */
+  zoneLabel?: string;
+  /** Emit the VideoObject JSON-LD. Default true (homepage); set false on zone
+   *  pages so the canonical video schema stays unique to the homepage. */
+  showSchema?: boolean;
+}
+const { zoneLabel, showSchema = true } = Astro.props;
+
 const montage: {
   src: string;
   poster: string;
@@ -51,7 +60,7 @@ const videoSchema = montage && {
   <section data-reveal aria-labelledby="students-h2" style="background:#E3F1EF;padding:clamp(40px,6vw,72px) clamp(16px,4vw,48px);">
     <div style="max-width:900px;margin:0 auto;">
       <h2 id="students-h2" style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(27px,5vw,46px);line-height:1.2;margin:0 0 12px;color:#0E6360;text-align:center;">ผลงานฝึกสุนัขถึงบ้าน น้อง ๆ นักเรียนของเรา</h2>
-      <p style="text-align:center;font-size:clamp(16px,2.4vw,19px);color:#20302F;max-width:660px;margin:0 auto 36px;">ตัวอย่างน้องที่เราไปฝึกถึงบ้าน หลากหลายพันธุ์ หลากหลายทักษะ สไตล์เล่นไปฝึกไป ไม่ดุ ไม่บังคับ</p>
+      <p style="text-align:center;font-size:clamp(16px,2.4vw,19px);color:#20302F;max-width:660px;margin:0 auto 36px;">ตัวอย่างน้องที่เราไปฝึกถึงบ้าน หลากหลายพันธุ์ หลากหลายทักษะ สไตล์เล่นไปฝึกไป ไม่ดุ ไม่บังคับ{zoneLabel ? ` · รับฝึกถึงบ้านโซน${zoneLabel} และใกล้เคียง` : ''}</p>
 
       <div class="student-media">
         <video
@@ -71,7 +80,7 @@ const videoSchema = montage && {
         <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold" style="font-size:16px;padding:14px 28px;box-shadow:0 5px 0 var(--gold-deep);" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 3px 0 #DFA714'" onmouseout="this.style.transform='';this.style.boxShadow='0 5px 0 #DFA714'">อยากให้น้องเป็นนักเรียนคนต่อไป? แอด LINE</a>
       </div>
     </div>
-    <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />
+    {showSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
   </section>
 )}
 

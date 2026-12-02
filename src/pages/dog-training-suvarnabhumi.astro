@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import OtherZones from '../components/OtherZones.astro';
+import StudentShowcase from '../components/StudentShowcase.astro';
 import { site } from '../config/site';
 
 // Zone landing page — สุวรรณภูมิ (landmark in อ.บางพลี, สมุทรปราการ).
@@ -149,6 +150,8 @@ const faqSchema = {
         </div>
       </div>
     </section>
+
+    <StudentShowcase zoneLabel={zone} showSchema={false} />
 
     <OtherZones current="/dog-training-suvarnabhumi" />
 
