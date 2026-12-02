@@ -85,6 +85,9 @@ const faqSchema = {
   </header>
 
   <main>
+    <!-- STUDENT SHOWCASE (ผลงานน้องนักเรียน) -->
+    <StudentShowcase zoneLabel={zone} showSchema={false} />
+
     <section style="background:#FBF8F1;padding:clamp(48px,7vw,88px) clamp(16px,4vw,48px);">
       <div style="max-width:900px;margin:0 auto;">
         <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(24px,4vw,38px);line-height:1.25;margin:0 0 12px;color:#2A2521;">รับฝึกสุนัขถึงบ้าน โซนบางพลีและพื้นที่ใกล้เคียง</h2>
@@ -148,8 +151,6 @@ const faqSchema = {
         </div>
       </div>
     </section>
-
-    <StudentShowcase zoneLabel={zone} showSchema={false} />
 
     <OtherZones current="/dog-training-bangphli" />
 
