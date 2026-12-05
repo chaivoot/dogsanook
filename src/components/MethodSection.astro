@@ -2,17 +2,42 @@
 // "วิธีเล่นไปฝึกไป". Includes the self-control priming line required by
 // CLAUDE.md §5/§9 — wording taken from the brief so "คอย" in the services
 // list reads as self-control, not a traditional command.
-const cards = [
-  { title: 'ได้เลือกเอง', body: 'หมาตัดสินใจเอง เลยจำได้จริง ทำได้จริง ไม่ใช่แค่ตอนถูกสั่ง' },
-  { title: 'สนุกจนอยากทำซ้ำ', body: 'ใช้การเสริมแรงบวก (positive reinforcement) หมาอยากร่วมมือเพราะมันสนุก ไม่ใช่เพราะกลัว' },
-  { title: 'ไม่ดุ ไม่บังคับ', body: 'ไม่มีการดุ ตี กระตุก — สร้างความไว้ใจแทนความกลัว' },
-];
+import { type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'th' } = Astro.props;
+const copy = {
+  th: {
+    h2a: 'ทำไมฝึกหมาแบบ “เล่นไปฝึกไป”',
+    h2b: 'ถึงได้ผลกว่าการบังคับ',
+    sub: 'เพราะเราฝึกตามหลักที่ว่าหมาเรียนรู้จริง ๆ อย่างไร ไม่ใช่ความเชื่อเก่า ๆ',
+    selfControlPre: 'แม้แต่การ “อยู่นิ่ง ๆ” เราก็สอนให้น้อง',
+    selfControlStrong: 'อยู่ได้เพราะเข้าใจเอง ไม่ใช่เพราะถูกสั่ง',
+    cards: [
+      { title: 'ได้เลือกเอง', body: 'หมาตัดสินใจเอง เลยจำได้จริง ทำได้จริง ไม่ใช่แค่ตอนถูกสั่ง' },
+      { title: 'สนุกจนอยากทำซ้ำ', body: 'ใช้การเสริมแรงบวก (positive reinforcement) หมาอยากร่วมมือเพราะมันสนุก ไม่ใช่เพราะกลัว' },
+      { title: 'ไม่ดุ ไม่บังคับ', body: 'ไม่มีการดุ ตี กระตุก — สร้างความไว้ใจแทนความกลัว' },
+    ],
+  },
+  en: {
+    h2a: 'Why games-based training',
+    h2b: 'works better than force',
+    sub: 'Because we train by how dogs actually learn — not by old myths.',
+    selfControlPre: 'Even “staying put” — we teach your dog to ',
+    selfControlStrong: 'hold it because they understand, not because they’re commanded',
+    cards: [
+      { title: 'They get to choose', body: 'Your dog decides for themselves, so it truly sticks — not just when told' },
+      { title: 'Fun enough to repeat', body: 'We use positive reinforcement — your dog cooperates because it’s fun, not out of fear' },
+      { title: 'No force, no fear', body: 'No scolding, hitting or leash-jerks — we build trust instead of fear' },
+    ],
+  },
+}[lang];
+const cards = copy.cards;
 ---
 <section data-reveal style="background:#2A2521;color:#FBF8F1;padding:clamp(40px,6vw,76px) clamp(16px,4vw,48px);">
   <div style="max-width:1040px;margin:0 auto;">
     <div style="text-align:center;margin-bottom:48px;">
-      <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(27px,5vw,48px);line-height:1.22;margin:0 0 16px;color:#FBF8F1;">ทำไมฝึกหมาแบบ “เล่นไปฝึกไป”<br />ถึงได้ผลกว่าการบังคับ</h2>
-      <p style="font-size:17px;color:#F4C13C;font-weight:600;margin:0;">เพราะเราฝึกตามหลักที่ว่าหมาเรียนรู้จริง ๆ อย่างไร ไม่ใช่ความเชื่อเก่า ๆ</p>
+      <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(27px,5vw,48px);line-height:1.22;margin:0 0 16px;color:#FBF8F1;">{copy.h2a}<br />{copy.h2b}</h2>
+      <p style="font-size:17px;color:#F4C13C;font-weight:600;margin:0;">{copy.sub}</p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
       {cards.map((c) => (
@@ -23,7 +48,7 @@ const cards = [
       ))}
     </div>
     <p style="max-width:60ch;margin:28px auto 0;text-align:center;font-size:15.5px;line-height:1.8;color:rgba(251,248,241,.82);">
-      แม้แต่การ “อยู่นิ่ง ๆ” เราก็สอนให้น้อง<strong style="color:#F4C13C;">อยู่ได้เพราะเข้าใจเอง ไม่ใช่เพราะถูกสั่ง</strong>
+      {copy.selfControlPre}<strong style="color:#F4C13C;">{copy.selfControlStrong}</strong>
     </p>
   </div>
 </section>

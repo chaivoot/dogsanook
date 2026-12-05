@@ -4,8 +4,21 @@ import { getLivePosts } from '../lib/posts';
 
 export const GET: APIRoute = async () => {
   const posts = await getLivePosts();
-  const urls = [
-    { loc: `${site.domain}/`, priority: '1.0' },
+  // Pages that exist in both languages carry reciprocal hreflang alternates.
+  const homeAlternates = [
+    { hreflang: 'th', href: `${site.domain}/` },
+    { hreflang: 'en', href: `${site.domain}/en` },
+    { hreflang: 'x-default', href: `${site.domain}/` },
+  ];
+  const urls: {
+    loc: string;
+    priority: string;
+    lastmod?: string;
+    alternates?: { hreflang: string; href: string }[];
+  }[] = [
+    { loc: `${site.domain}/`, priority: '1.0', alternates: homeAlternates },
+    // English site (phase 1: landing).
+    { loc: `${site.domain}/en`, priority: '0.9', alternates: homeAlternates },
     { loc: `${site.domain}/course`, priority: '0.8' },
     { loc: `${site.domain}/dog-trainer`, priority: '0.7' },
     { loc: `${site.domain}/mommam`, priority: '0.6' },
@@ -25,13 +38,22 @@ export const GET: APIRoute = async () => {
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
   .map(
     (u) =>
       `  <url><loc>${u.loc}</loc>${
-        'lastmod' in u && u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''
-      }<priority>${u.priority}</priority></url>`
+        u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''
+      }<priority>${u.priority}</priority>${
+        u.alternates
+          ? u.alternates
+              .map(
+                (a) =>
+                  `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`
+              )
+              .join('')
+          : ''
+      }</url>`
   )
   .join('\n')}
 </urlset>`;

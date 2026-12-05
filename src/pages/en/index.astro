@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import StudentShowcase from '../../components/StudentShowcase.astro';
+import ProblemSection from '../../components/ProblemSection.astro';
+import MethodSection from '../../components/MethodSection.astro';
+import AboutSection from '../../components/AboutSection.astro';
+import ServicesCards from '../../components/ServicesCards.astro';
+import ServiceAreas from '../../components/ServiceAreas.astro';
+import StepsSection from '../../components/StepsSection.astro';
+import PricingSection from '../../components/PricingSection.astro';
+import LeadMagnet from '../../components/LeadMagnet.astro';
+import ProofSection from '../../components/ProofSection.astro';
+import SocialSection from '../../components/SocialSection.astro';
+import FAQSection from '../../components/FAQSection.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import Footer from '../../components/Footer.astro';
+
+// English landing (phase 1). Thai stays canonical at "/"; this mirrors it in
+// English for Bangkok's expat / English-speaking dog owners. Blog is Thai-only
+// for now, so BlogSection is omitted here. StudentShowcase emits no VideoObject
+// schema (the Thai home owns that canonical video entity).
+const title = 'In-Home Dog Trainer in Bangkok | Force-Free, Games-Based | dogsanook';
+const description =
+  'Force-free, games-based dog training in your home across Bangkok — no force, no fear. Puppy foundations, manners, recall and more. Free consultation on LINE.';
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path="/en"
+  lang="en"
+  alternates={{ th: '/', en: '/en' }}
+>
+  <Nav lang="en" switchHref="/" />
+  <main>
+    <Hero lang="en" />
+    <StudentShowcase lang="en" showSchema={false} />
+    <ProblemSection lang="en" />
+    <MethodSection lang="en" />
+    <AboutSection lang="en" />
+    <ServicesCards lang="en" />
+    <ServiceAreas lang="en" />
+    <StepsSection lang="en" />
+    <PricingSection lang="en" />
+    <LeadMagnet lang="en" />
+    <ProofSection lang="en" />
+    <SocialSection lang="en" />
+    <FAQSection lang="en" />
+    <FinalCTA lang="en" />
+  </main>
+  <Footer lang="en" />
+</BaseLayout>

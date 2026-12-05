@@ -1,26 +1,67 @@
 ---
 import { site } from '../config/site';
+import { localizedPath, type Lang } from '../i18n';
 // Responsive nav: inline links on desktop, a CSS-only hamburger on mobile
 // (checkbox toggle — no JS, works even with scripting off). Fixes the wrap
 // where the wordmark + links overflowed on narrow screens.
+//
+// Bilingual: `lang` picks the labels + link targets. English links point at
+// anchors on the English landing (not the Thai sub-pages, which aren't
+// translated yet) so EN visitors stay on EN content. `switchHref` is the
+// counterpart URL for the language toggle (defaults to the other locale's home).
+interface Props {
+  lang?: Lang;
+  switchHref?: string;
+}
+const { lang = 'th', switchHref } = Astro.props;
+
+const copy = {
+  th: {
+    brand: site.name,
+    brandHref: '/#top',
+    logoAlt: 'โลโก้ หมาสนุก — มอมแมม',
+    burger: 'เปิด/ปิดเมนู',
+    links: [
+      { label: 'คอร์ส', href: '/course' },
+      { label: 'บทความ', href: '/blog' },
+      { label: 'ครูฝึก', href: '/dog-trainer' },
+    ],
+    line: 'แอด LINE',
+    switchLabel: 'EN',
+  },
+  en: {
+    brand: site.nameEn,
+    brandHref: '/en#top',
+    logoAlt: 'dogsanook logo — Mommam',
+    burger: 'Toggle menu',
+    links: [
+      { label: 'Services', href: '/en#services' },
+      { label: 'Pricing', href: '/en#pricing' },
+      { label: 'Service areas', href: '/en#service-areas' },
+    ],
+    line: 'Add LINE',
+    switchLabel: 'ไทย',
+  },
+}[lang];
+
+const toggleHref = switchHref ?? localizedPath('/', lang === 'th' ? 'en' : 'th');
 ---
 <nav class="nav">
-  <a href="/#top" class="nav-brand">
-    <img src="/uploads/mommam.png" alt="โลโก้ หมาสนุก — มอมแมม" width="48" height="48" />
-    <span>{site.name}</span>
+  <a href={copy.brandHref} class="nav-brand">
+    <img src="/uploads/mommam.png" alt={copy.logoAlt} width="48" height="48" />
+    <span>{copy.brand}</span>
   </a>
 
   <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden />
-  <label for="nav-toggle" class="nav-burger" aria-label="เปิด/ปิดเมนู">
+  <label for="nav-toggle" class="nav-burger" aria-label={copy.burger}>
     <span></span><span></span><span></span>
   </label>
 
   <div class="nav-links">
-    <a href="/course">คอร์ส</a>
-    <a href="/blog">บทความ</a>
-    <a href="/dog-trainer">ครูฝึก</a>
+    {copy.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a href={toggleHref} class="nav-lang" aria-label={lang === 'th' ? 'Switch to English' : 'Switch to Thai'}>🌐 {copy.switchLabel}</a>
     <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold nav-line">
-      <span aria-hidden="true">💬</span> แอด LINE
+      <span aria-hidden="true">💬</span> {copy.line}
     </a>
   </div>
 </nav>
@@ -70,6 +111,12 @@ import { site } from '../config/site';
     text-decoration: none;
     white-space: nowrap;
   }
+  .nav-lang {
+    border: 1px solid rgba(140, 120, 80, 0.35);
+    border-radius: 999px;
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+  }
   .nav-line {
     font-size: 15px;
     padding: 11px 20px;
@@ -112,6 +159,9 @@ import { site } from '../config/site';
       padding: 13px 8px;
       border-radius: 10px;
       font-size: 16px;
+    }
+    .nav-lang {
+      align-self: flex-start;
     }
     .nav-line {
       align-self: flex-start;
