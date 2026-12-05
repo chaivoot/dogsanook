@@ -16,8 +16,7 @@ const heroPoster = '/uploads/PXL_20251214_144515964.jpg';
 const copy = {
   th: {
     badge: 'ครูฝึกสุนัขถึงบ้าน กรุงเทพฯ',
-    h1a: 'ฝึกหมาด้วยหลักวิทยาศาสตร์',
-    h1b: 'ผ่านการเล่น',
+    h1: 'ฝึกหมาด้วยหลักวิทยาศาสตร์<br /><span style="color:#F4C13C;">ผ่านการเล่น</span>',
     videoAria: 'คลิป recall — มอมแมม (เชลตี้) วิ่งเข้าหา สไตล์เล่นไปฝึกไป ไม่ดุ ไม่บังคับ',
     sub: 'เข้าใจว่าหมาเรียนรู้อย่างไร เราเลยสอนผ่านการเล่น ให้น้องได้เลือกเอง ไม่ดุ ไม่บังคับ',
     zone: '📍 บริการถึงบ้าน — กรุงเทพกรีฑา · รามคำแหง · พระราม 9 · ลาดกระบัง · บางพลี · สุวรรณภูมิ',
@@ -26,8 +25,7 @@ const copy = {
   },
   en: {
     badge: 'In-home dog trainer · Bangkok',
-    h1a: 'Science-based dog training',
-    h1b: 'through play',
+    h1: '<span style="color:#F4C13C;">Game-Based</span><br />Dog Training',
     videoAria: 'Recall clip — Mommam (a Sheltie) running back, games-based and force-free',
     sub: 'We train the way dogs actually learn — through play, letting your dog choose. No force, no fear.',
     zone: '📍 In-home service — Krungthep Kreetha · Ramkhamhaeng · Rama 9 · Lat Krabang · Bang Phli · Suvarnabhumi',
@@ -41,7 +39,7 @@ const copy = {
   <div class="hero-grid">
     <div class="hero-head">
       <div class="hero-badge">{copy.badge}</div>
-      <h1 class="hero-h1">{copy.h1a}<br /><span style="color:#F4C13C;">{copy.h1b}</span></h1>
+      <h1 class="hero-h1" set:html={copy.h1}></h1>
     </div>
 
     <div class="hero-media">
