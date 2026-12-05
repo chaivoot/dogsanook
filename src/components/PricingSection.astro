@@ -1,31 +1,67 @@
 ---
 // Prices shown on-site only (never in Google Business description — §9).
+// Consult-first: no numbers on-site until the CCPDT cert justifies the premium.
 import { site } from '../config/site';
+import { type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'th' } = Astro.props;
+const copy = {
+  th: {
+    h2: 'แพ็กเกจ & สิ่งที่น้องจะได้รับ',
+    subPre: 'ฝึกถึงบ้าน · ', subEm: 'ประเมินและวางแผนเฉพาะน้องแต่ละตัว',
+    p1eyebrow: 'Puppy Training', p1t: 'คลาสลูกสุนัข',
+    p1b: 'ปูพื้นฐานช่วงลูกหมา — ขับถ่ายเป็นที่ ใส่ฮาร์เนส เข้าสังคม และเกมพื้นฐาน',
+    p1l: 'ดูรายละเอียดคลาสลูกสุนัข →',
+    p1price: 'ปรึกษาฟรี', p1note: 'คุยทาง LINE ก่อน → ประเมินน้อง วางแผน แล้วเสนอราคาเป็นรายเคส',
+    p1btn: 'แอด LINE ปรึกษาคลาสลูกสุนัข',
+    p2eyebrow: 'Core Training', p2t: 'คอร์สหลัก เล่นไปฝึกไป',
+    p2b: 'ฝึกพื้นฐาน มารยาท เรียกกลับมา (recall) และเกม สำหรับน้องทั่วไป',
+    p2l: 'ดู 10 เกมในคอร์ส →',
+    p2price: 'ปรึกษาฟรี', p2note: 'วางแผนและเสนอราคาเป็นรายเคส หลังคุยกันทาง LINE',
+    p2btn: 'ปรึกษาเรื่องคอร์ส',
+    foot: 'ราคาขึ้นกับบริการและโซนที่ให้บริการ · สอบถามและปรึกษาได้ทาง LINE',
+  },
+  en: {
+    h2: 'Packages & what you get',
+    subPre: 'In-home · ', subEm: 'assessed and planned for each individual dog',
+    p1eyebrow: 'Puppy Training', p1t: 'Puppy Class',
+    p1b: 'Foundations for puppyhood — potty training, harness, socialization and starter games',
+    p1l: '',
+    p1price: 'Free consult', p1note: 'Chat on LINE first → we assess, plan, then quote per case',
+    p1btn: 'Add LINE about puppy class',
+    p2eyebrow: 'Core Training', p2t: 'Core games-based course',
+    p2b: 'Foundations, manners, recall and games for the everyday dog',
+    p2l: '',
+    p2price: 'Free consult', p2note: 'Planned and quoted per case after a chat on LINE',
+    p2btn: 'Ask about the course',
+    foot: 'Pricing depends on the service and area · ask and consult over LINE',
+  },
+}[lang];
 ---
 <section id="pricing" data-reveal style="background:#2A2521;color:#FBF8F1;padding:clamp(40px,6vw,76px) clamp(16px,4vw,48px);">
   <div style="max-width:960px;margin:0 auto;">
-    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.2;margin:0 0 12px;color:#FBF8F1;text-align:center;">แพ็กเกจ &amp; ราคาฝึกสุนัข</h2>
-    <p style="text-align:center;font-size:clamp(17px,2.4vw,20px);color:#FBF8F1;font-weight:600;margin:0 0 44px;">ฝึกถึงบ้าน · <span style="color:#F4C13C;">ประเมินและวางแผนเฉพาะน้องแต่ละตัว</span></p>
+    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.2;margin:0 0 12px;color:#FBF8F1;text-align:center;">{copy.h2}</h2>
+    <p style="text-align:center;font-size:clamp(17px,2.4vw,20px);color:#FBF8F1;font-weight:600;margin:0 0 44px;">{copy.subPre}<span style="color:#F4C13C;">{copy.subEm}</span></p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;align-items:stretch;">
       <div style="position:relative;background:#FBF8F1;color:#20302F;border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;box-shadow:0 24px 48px -20px rgba(0,0,0,.5);">
-        <div style="font-weight:700;font-size:14px;color:#8A6A18;letter-spacing:.05em;margin-bottom:6px;">Puppy Training</div>
-        <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:22px;color:#2A2521;margin:0 0 4px;">คลาสลูกสุนัข</h3>
-        <p style="font-size:13.5px;color:#7c7266;margin:0 0 6px;">ปูพื้นฐานช่วงลูกหมา — ขับถ่ายเป็นที่ ใส่ฮาร์เนส เข้าสังคม และเกมพื้นฐาน</p>
-        <a href="/puppy-training" style="font-size:13.5px;color:#8A6A18;font-weight:600;text-decoration:none;margin:0 0 18px;display:inline-block;">ดูรายละเอียดคลาสลูกสุนัข →</a>
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px;"><span style="font-family:'Prompt',sans-serif;font-weight:700;font-size:30px;color:#2A2521;">สอบถามราคา</span></div>
-        <div style="font-size:15px;color:#6b6157;margin-bottom:22px;">ประเมินน้องและวางแผนก่อนเริ่ม คุยรายละเอียดกันทาง LINE</div>
-        <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold" style="margin-top:auto;justify-content:center;font-size:16px;padding:14px;box-shadow:0 5px 0 #DFA714;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 3px 0 #DFA714'" onmouseout="this.style.transform='';this.style.boxShadow='0 5px 0 #DFA714'">แอด LINE ปรึกษาคลาสลูกสุนัข</a>
+        <div style="font-weight:700;font-size:14px;color:#8A6A18;letter-spacing:.05em;margin-bottom:6px;">{copy.p1eyebrow}</div>
+        <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:22px;color:#2A2521;margin:0 0 4px;">{copy.p1t}</h3>
+        <p style="font-size:13.5px;color:#7c7266;margin:0 0 6px;">{copy.p1b}</p>
+        {copy.p1l && <a href="/puppy-training" style="font-size:13.5px;color:#8A6A18;font-weight:600;text-decoration:none;margin:0 0 18px;display:inline-block;">{copy.p1l}</a>}
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px;"><span style="font-family:'Prompt',sans-serif;font-weight:700;font-size:30px;color:#2A2521;">{copy.p1price}</span></div>
+        <div style="font-size:15px;color:#6b6157;margin-bottom:22px;">{copy.p1note}</div>
+        <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold" style="margin-top:auto;justify-content:center;font-size:16px;padding:14px;box-shadow:0 5px 0 #DFA714;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 3px 0 #DFA714'" onmouseout="this.style.transform='';this.style.boxShadow='0 5px 0 #DFA714'">{copy.p1btn}</a>
       </div>
       <div style="background:rgba(251,248,241,.06);border:1px solid rgba(244,193,60,.28);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;">
-        <div style="font-weight:700;font-size:14px;color:#F4C13C;letter-spacing:.05em;margin-bottom:6px;">Core Training</div>
-        <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:22px;color:#FBF8F1;margin:0 0 4px;">คอร์สหลัก เล่นไปฝึกไป</h3>
-        <p style="font-size:13.5px;color:rgba(251,248,241,.7);margin:0 0 6px;">ฝึกพื้นฐาน มารยาท เรียกกลับมา (recall) และเกม สำหรับน้องทั่วไป</p>
-        <a href="/course" style="font-size:13.5px;color:#F4C13C;font-weight:600;text-decoration:none;margin:0 0 18px;display:inline-block;">ดู 10 เกมในคอร์ส →</a>
-        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px;"><span style="font-family:'Prompt',sans-serif;font-weight:700;font-size:30px;color:#F4C13C;">สอบถามราคา</span></div>
-        <div style="font-size:15px;color:rgba(251,248,241,.75);margin-bottom:22px;">วางแผนเป็นรายเคส คุยรายละเอียดกันทาง LINE</div>
-        <a href={site.lineUrl} target="_blank" rel="noopener" style="margin-top:auto;display:block;text-align:center;background:transparent;color:#FBF8F1;font-weight:700;font-size:16px;padding:13px;border-radius:999px;text-decoration:none;border:2px solid rgba(251,248,241,.55);transition:border-color .15s;" onmouseover="this.style.borderColor='#F4C13C'" onmouseout="this.style.borderColor='rgba(251,248,241,.55)'">ปรึกษาเรื่องคอร์ส</a>
+        <div style="font-weight:700;font-size:14px;color:#F4C13C;letter-spacing:.05em;margin-bottom:6px;">{copy.p2eyebrow}</div>
+        <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:22px;color:#FBF8F1;margin:0 0 4px;">{copy.p2t}</h3>
+        <p style="font-size:13.5px;color:rgba(251,248,241,.7);margin:0 0 6px;">{copy.p2b}</p>
+        {copy.p2l && <a href="/course" style="font-size:13.5px;color:#F4C13C;font-weight:600;text-decoration:none;margin:0 0 18px;display:inline-block;">{copy.p2l}</a>}
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px;"><span style="font-family:'Prompt',sans-serif;font-weight:700;font-size:30px;color:#F4C13C;">{copy.p2price}</span></div>
+        <div style="font-size:15px;color:rgba(251,248,241,.75);margin-bottom:22px;">{copy.p2note}</div>
+        <a href={site.lineUrl} target="_blank" rel="noopener" style="margin-top:auto;display:block;text-align:center;background:transparent;color:#FBF8F1;font-weight:700;font-size:16px;padding:13px;border-radius:999px;text-decoration:none;border:2px solid rgba(251,248,241,.55);transition:border-color .15s;" onmouseover="this.style.borderColor='#F4C13C'" onmouseout="this.style.borderColor='rgba(251,248,241,.55)'">{copy.p2btn}</a>
       </div>
     </div>
-    <p style="text-align:center;font-size:13.5px;color:rgba(251,248,241,.65);margin:26px 0 0;">ราคาขึ้นกับบริการและโซนที่ให้บริการ · สอบถามและปรึกษาได้ทาง LINE</p>
+    <p style="text-align:center;font-size:13.5px;color:rgba(251,248,241,.65);margin:26px 0 0;">{copy.foot}</p>
   </div>
 </section>

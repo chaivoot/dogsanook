@@ -1,26 +1,52 @@
 ---
 import ImageSlot from './ImageSlot.astro';
-import { site } from '../config/site';
+import { type Lang } from '../i18n';
 // Susan Garrett = credit only, never claim instructor (CLAUDE.md §8).
 // มอมแมม = inspiration, not a behaviour-fix ad (§9).
+interface Props { lang?: Lang }
+const { lang = 'th' } = Astro.props;
+const copy = {
+  th: {
+    imgAlt: 'ครูวุฒิ กับมอมแมม สุนัขพันธุ์เชลตี้',
+    imgPlaceholder: 'รูปครู + มอมแมม (เชลตี้)',
+    h2: 'สวัสดีครับ เราคือหมาสนุก',
+    intro: 'ผม <strong style="color:#8A6A18;">วุฒิ</strong> ครับ ฝึกหมาโดยยึดหลักวิทยาศาสตร์ด้านพฤติกรรมและการเรียนรู้ของสุนัข ส่งผ่านแนวทางเล่นไปฝึกไป โดยเรียนจากคอร์สของ <strong>ซูซาน กาเร็ตต์</strong> — ครูฝึกและแชมป์ agility ระดับโลก',
+    box: 'จุดเริ่มของหมาสนุกคือ <strong style="color:#2A2521;">มอมแมม</strong> (เชลตี้) คู่หูที่ทำให้ผมลงลึกกับวิธีนี้ จนเชื่อสุดใจว่า การให้หมาได้เลือกและสนุก สร้างความสัมพันธ์ที่แข็งแรงกว่าการบังคับเสมอ',
+    links: [
+      { href: '/dog-trainer', label: 'รู้จักครูวุฒิ →' },
+      { href: '/mommam', label: 'ดูโปรไฟล์การเรียนของมอมแมม →' },
+    ],
+  },
+  en: {
+    imgAlt: 'Wut with Mommam, a Shetland Sheepdog',
+    imgPlaceholder: 'Photo of the trainer + Mommam (Sheltie)',
+    h2: "Hi, we're dogsanook",
+    intro: "I'm <strong style=\"color:#8A6A18;\">Wut</strong>. I train dogs grounded in the science of canine behaviour and learning, delivered through a games-based approach — having studied the courses of <strong>Susan Garrett</strong>, a world-renowned trainer and agility champion.",
+    box: 'dogsanook began with <strong style="color:#2A2521;">Mommam</strong> (a Sheltie) — the partner who drew me deep into this approach, until I came to truly believe that letting a dog choose and have fun builds a stronger bond than force ever could.',
+    links: [] as { href: string; label: string }[],
+  },
+}[lang];
 ---
 <section data-reveal style="background:#FBF8F1;padding:clamp(40px,6vw,76px) clamp(16px,4vw,48px);">
   <div style="max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,56px);align-items:center;">
     <div style="flex:1 1 320px;min-width:280px;">
       <div style="aspect-ratio:4/3;border-radius:24px;overflow:hidden;box-shadow:0 24px 48px -24px rgba(42,37,33,.5);">
-        <ImageSlot src="/uploads/1745999842474.jpg" alt="ครูวุฒิ กับมอมแมม สุนัขพันธุ์เชลตี้" placeholder="รูปครู + มอมแมม (เชลตี้)" />
+        <ImageSlot src="/uploads/1745999842474.jpg" alt={copy.imgAlt} placeholder={copy.imgPlaceholder} />
       </div>
     </div>
     <div style="flex:1 1 380px;min-width:300px;">
-      <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(27px,5vw,46px);line-height:1.2;margin:0 0 20px;color:#2A2521;">สวัสดีครับ เราคือหมาสนุก</h2>
-      <p style="font-size:17px;line-height:1.85;color:#4a423a;margin:0 0 18px;">ผม <strong style="color:#8A6A18;">วุฒิ</strong> ครับ ฝึกหมาโดยยึดหลักวิทยาศาสตร์ด้านพฤติกรรมและการเรียนรู้ของสุนัข ส่งผ่านแนวทางเล่นไปฝึกไป โดยเรียนจากคอร์สของ <strong>ซูซาน กาเร็ตต์</strong> — ครูฝึกและแชมป์ agility ระดับโลก</p>
+      <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(27px,5vw,46px);line-height:1.2;margin:0 0 20px;color:#2A2521;">{copy.h2}</h2>
+      <p style="font-size:17px;line-height:1.85;color:#4a423a;margin:0 0 18px;" set:html={copy.intro}></p>
       <div style="background:#F2E9D8;border-left:4px solid #8A6A18;border-radius:0 16px 16px 0;padding:20px 24px;">
-        <p style="font-size:16px;line-height:1.85;color:#20302F;margin:0;">จุดเริ่มของหมาสนุกคือ <strong style="color:#2A2521;">มอมแมม</strong> (เชลตี้) คู่หูที่ทำให้ผมลงลึกกับวิธีนี้ จนเชื่อสุดใจว่า การให้หมาได้เลือกและสนุก สร้างความสัมพันธ์ที่แข็งแรงกว่าการบังคับเสมอ</p>
+        <p style="font-size:16px;line-height:1.85;color:#20302F;margin:0;" set:html={copy.box}></p>
       </div>
-      <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;">
-        <a href="/dog-trainer" style="color:#8A6A18;font-weight:600;font-size:15px;text-decoration:none;">รู้จักครู{site.teacher} + คุณวุฒิ →</a>
-        <a href="/mommam" style="color:#8A6A18;font-weight:600;font-size:15px;text-decoration:none;">ดูโปรไฟล์การเรียนของมอมแมม →</a>
-      </div>
+      {copy.links.length > 0 && (
+        <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;">
+          {copy.links.map((l) => (
+            <a href={l.href} style="color:#8A6A18;font-weight:600;font-size:15px;text-decoration:none;">{l.label}</a>
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </section>

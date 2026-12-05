@@ -1,56 +1,52 @@
 ---
 import { site } from '../config/site';
+import { type Lang } from '../i18n';
 
-// FAQ = pre-purchase questions + "how do I..." questions that link out to the
-// matching blog post (internal links + lets readers go deeper). Emits FAQPage
-// JSON-LD so the Q&A is eligible for FAQ rich results in Google.
-const faqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
-  {
-    q: 'ใช้เวลานานแค่ไหนถึงเห็นผล?',
-    a: 'ส่วนใหญ่เริ่มเห็นการเปลี่ยนแปลงตั้งแต่ครั้งแรก ๆ ถ้าซ้อมต่อเนื่องที่บ้าน คอร์ส 4 ครั้งช่วยให้ทักษะติดตัวเป็นระบบ',
+// FAQ = pre-purchase questions + "how do I..." questions. Thai answers link out
+// to the matching blog post (internal links). The blog isn't translated yet, so
+// the English FAQ keeps the Q&A but drops the blog links (except the on-page
+// #pricing anchor). Emits FAQPage JSON-LD for FAQ rich results.
+interface Props { lang?: Lang }
+const { lang = 'th' } = Astro.props;
+
+type Faq = { q: string; a: string; link?: { href: string; label: string } };
+const data: Record<Lang, { h2: string; readMore: string; seeLabel: string; faqs: Faq[] }> = {
+  th: {
+    h2: 'คำถามที่พบบ่อยก่อนเรียนฝึกหมา',
+    readMore: 'อ่านเพิ่มเติม: ',
+    seeLabel: 'อ่านเพิ่มเติม: ',
+    faqs: [
+      { q: 'ใช้เวลานานแค่ไหนถึงเห็นผล?', a: 'ส่วนใหญ่เริ่มเห็นการเปลี่ยนแปลงตั้งแต่ครั้งแรก ๆ ถ้าซ้อมต่อเนื่องที่บ้าน คอร์ส 4 ครั้งช่วยให้ทักษะติดตัวเป็นระบบ' },
+      { q: 'น้องอายุเยอะ / ดื้อมาก ฝึกได้ไหม?', a: 'ได้ครับ วิธีเล่นไปฝึกไปเหมาะกับทุกวัย เพราะอิงความสนุกและการให้หมาได้เลือกเอง ไม่ใช่การบังคับ' },
+      { q: 'ต้องเตรียมอะไรก่อนครูมา?', a: 'แค่พื้นที่ในบ้านและขนมที่น้องชอบ ที่เหลือเราจัดการให้ รายละเอียดจะคุยกันทาง LINE ก่อนนัด' },
+      { q: 'ให้บริการโซนไหนบ้าง?', a: 'กรุงเทพกรีฑา รามคำแหง พระราม 9 ลาดกระบัง (กรุงเทพฯ) และบางพลี สุวรรณภูมิ (สมุทรปราการ) รวมถึงพื้นที่ใกล้เคียง โซนอื่นสอบถามทาง LINE ได้' },
+      { q: 'น้องหวงของ คาบแล้วไม่ยอมปล่อย ต้องฝึกยังไง?', a: 'ไม่ต้องไล่แย่ง เพราะยิ่งแย่งยิ่งกลายเป็นเกมวิ่งหนี เราสอนให้น้องเห็นว่าการคืนของแล้วได้เล่นต่อ สนุกกว่าการคาบหนี', link: { href: '/blog/teach-dog-to-drop-it', label: 'หมาหวงของ ต้องฝึกยังไง' } },
+      { q: 'ฝึกลูกหมาให้ฉี่เป็นที่ยังไง?', a: 'หัวใจคือจัดสภาพแวดล้อมและจับจังหวะให้น้องทำถูกได้ง่าย ให้รางวัลทันทีที่ทำถูก และไม่ลงโทษเวลาพลาด ฝึกได้ทั้งฉี่นอกบ้านและบนแพด', link: { href: '/blog/potty-training-puppy', label: 'ฝึกลูกหมาฉี่เป็นที่ ทั้งนอกบ้านและบนแพด' } },
+      { q: 'ตัดเล็บหรือไถขนแล้วน้องดิ้น ทำยังไงดี?', a: 'น้องดิ้นเพราะกลัว ไม่ใช่ดื้อ เราค่อย ๆ สอนให้น้องรู้สึกปลอดภัยกับการถูกดูแลตัว จนยอมให้ทำโดยไม่ต้องจับล็อก', link: { href: '/blog/cooperative-care-grooming', label: 'ตัดเล็บ ไถขน โดยไม่ต้องจับล็อก' } },
+      { q: 'สอนน้องให้เรียกแล้วมา (recall) ยังไง?', a: 'เราทำให้การวิ่งกลับมาหาเรากลายเป็นเรื่องที่ดีที่สุดสำหรับน้องเสมอ น้องเลยเลือกวิ่งกลับมาเอง ไม่ใช่เพราะกลัว', link: { href: '/blog/recall-3-steps', label: 'สอนหมาเรียกแล้วมา 3 ขั้น' } },
+      { q: 'รับเคสหมาก้าวร้าว กัดคนหรือกัดหมาไหม?', a: 'ตอนนี้เราเน้นพื้นฐานและมารยาทของหมาทั่วไป ยังไม่รับเคสก้าวร้าว กัด หรือระแวงรุนแรง ถ้าไม่แน่ใจว่าเคสของน้องเข้าข่ายไหน ทักมาเล่าอาการก่อนได้ครับ' },
+      { q: 'ราคาเท่าไหร่?', a: 'ครั้งแรกเป็นการประเมินน้อง + วางแผน + เริ่มฝึก เห็นผลได้ตั้งแต่ครั้งแรก ราคาสอบถามและคุยรายละเอียดกันทาง LINE ส่วนคอร์สต่อเนื่อง 4 ครั้ง วางแผนและคิดราคาเป็นรายเคสเช่นกัน', link: { href: '#pricing', label: 'แพ็กเกจที่เรามี' } },
+    ],
   },
-  {
-    q: 'น้องอายุเยอะ / ดื้อมาก ฝึกได้ไหม?',
-    a: 'ได้ครับ วิธีเล่นไปฝึกไปเหมาะกับทุกวัย เพราะอิงความสนุกและการให้หมาได้เลือกเอง ไม่ใช่การบังคับ',
+  en: {
+    h2: 'Frequently asked questions',
+    readMore: 'See: ',
+    seeLabel: 'See: ',
+    faqs: [
+      { q: 'How long until I see results?', a: 'Most dogs show change from the very first sessions. With consistent practice at home, a 4-session course builds the skills into a reliable system.' },
+      { q: 'My dog is older / very stubborn — can they still learn?', a: "Absolutely. The games-based approach suits any age, because it's built on fun and letting the dog choose — not on force." },
+      { q: 'What should I prepare before the trainer arrives?', a: "Just some space at home and treats your dog loves — we handle the rest. We'll go over the details on LINE before the visit." },
+      { q: 'Which areas do you serve?', a: 'Krungthep Kreetha, Ramkhamhaeng, Rama 9, Lat Krabang (Bangkok) and Bang Phli, Suvarnabhumi (Samut Prakan), plus nearby areas. For other areas, just ask on LINE.' },
+      { q: "My dog guards things and won't let go — how do I train that?", a: 'No chasing or grabbing — that just turns it into a game of keep-away. We teach your dog that giving the item back and getting to keep playing is more fun than running off with it.' },
+      { q: 'How do I potty-train a puppy?', a: 'The key is arranging the environment and timing so the right choice is easy, rewarding immediately when they get it right, and never punishing accidents. It works for both outdoor and pad training.' },
+      { q: 'My dog struggles during nail trims or grooming — what can I do?', a: 'They struggle out of fear, not stubbornness. We gradually teach your dog to feel safe being handled, so they allow it without being restrained.' },
+      { q: 'How do I teach a reliable recall?', a: 'We make running back to you the best thing that can happen, every time — so your dog chooses to come back, not out of fear.' },
+      { q: 'Do you take aggression cases — biting people or other dogs?', a: "Right now we focus on foundations and manners for everyday dogs; we don't yet take aggression, biting or severe anxiety cases. If you're unsure which category your dog falls into, message us and tell us what's going on first." },
+      { q: 'How much does it cost?', a: "The first session covers assessing your dog, planning, and starting training — you'll see results from day one. Pricing is discussed on LINE. The follow-on 4-session course is also planned and quoted per case.", link: { href: '/en#pricing', label: 'our packages' } },
+    ],
   },
-  {
-    q: 'ต้องเตรียมอะไรก่อนครูมา?',
-    a: 'แค่พื้นที่ในบ้านและขนมที่น้องชอบ ที่เหลือเราจัดการให้ รายละเอียดจะคุยกันทาง LINE ก่อนนัด',
-  },
-  {
-    q: 'ให้บริการโซนไหนบ้าง?',
-    a: 'กรุงเทพกรีฑา รามคำแหง พระราม 9 ลาดกระบัง (กรุงเทพฯ) และบางพลี สุวรรณภูมิ (สมุทรปราการ) รวมถึงพื้นที่ใกล้เคียง โซนอื่นสอบถามทาง LINE ได้',
-  },
-  {
-    q: 'น้องหวงของ คาบแล้วไม่ยอมปล่อย ต้องฝึกยังไง?',
-    a: 'ไม่ต้องไล่แย่ง เพราะยิ่งแย่งยิ่งกลายเป็นเกมวิ่งหนี เราสอนให้น้องเห็นว่าการคืนของแล้วได้เล่นต่อ สนุกกว่าการคาบหนี',
-    link: { href: '/blog/teach-dog-to-drop-it', label: 'หมาหวงของ ต้องฝึกยังไง' },
-  },
-  {
-    q: 'ฝึกลูกหมาให้ฉี่เป็นที่ยังไง?',
-    a: 'หัวใจคือจัดสภาพแวดล้อมและจับจังหวะให้น้องทำถูกได้ง่าย ให้รางวัลทันทีที่ทำถูก และไม่ลงโทษเวลาพลาด ฝึกได้ทั้งฉี่นอกบ้านและบนแพด',
-    link: { href: '/blog/potty-training-puppy', label: 'ฝึกลูกหมาฉี่เป็นที่ ทั้งนอกบ้านและบนแพด' },
-  },
-  {
-    q: 'ตัดเล็บหรือไถขนแล้วน้องดิ้น ทำยังไงดี?',
-    a: 'น้องดิ้นเพราะกลัว ไม่ใช่ดื้อ เราค่อย ๆ สอนให้น้องรู้สึกปลอดภัยกับการถูกดูแลตัว จนยอมให้ทำโดยไม่ต้องจับล็อก',
-    link: { href: '/blog/cooperative-care-grooming', label: 'ตัดเล็บ ไถขน โดยไม่ต้องจับล็อก' },
-  },
-  {
-    q: 'สอนน้องให้เรียกแล้วมา (recall) ยังไง?',
-    a: 'เราทำให้การวิ่งกลับมาหาเรากลายเป็นเรื่องที่ดีที่สุดสำหรับน้องเสมอ น้องเลยเลือกวิ่งกลับมาเอง ไม่ใช่เพราะกลัว',
-    link: { href: '/blog/recall-3-steps', label: 'สอนหมาเรียกแล้วมา 3 ขั้น' },
-  },
-  {
-    q: 'รับเคสหมาก้าวร้าว กัดคนหรือกัดหมาไหม?',
-    a: 'ตอนนี้เราเน้นพื้นฐานและมารยาทของหมาทั่วไป ยังไม่รับเคสก้าวร้าว กัด หรือระแวงรุนแรง ถ้าไม่แน่ใจว่าเคสของน้องเข้าข่ายไหน ทักมาเล่าอาการก่อนได้ครับ',
-  },
-  {
-    q: 'ราคาเท่าไหร่?',
-    a: 'ครั้งแรกเป็นการประเมินน้อง + วางแผน + เริ่มฝึก เห็นผลได้ตั้งแต่ครั้งแรก ราคาสอบถามและคุยรายละเอียดกันทาง LINE ส่วนคอร์สต่อเนื่อง 4 ครั้ง วางแผนและคิดราคาเป็นรายเคสเช่นกัน',
-    link: { href: '#pricing', label: 'แพ็กเกจ และ ราคา' },
-  },
-];
+};
+const { h2, readMore, faqs } = data[lang];
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -61,7 +57,7 @@ const faqSchema = {
     acceptedAnswer: {
       '@type': 'Answer',
       text: f.link
-        ? `${f.a} อ่านเพิ่มเติม: <a href="${new URL(f.link.href, site.domain).href}">${f.link.label}</a>`
+        ? `${f.a} ${readMore}<a href="${new URL(f.link.href, site.domain).href}">${f.link.label}</a>`
         : f.a,
     },
   })),
@@ -69,7 +65,7 @@ const faqSchema = {
 ---
 <section data-reveal style="background:#FBF8F1;padding:clamp(40px,6vw,76px) clamp(16px,4vw,48px);">
   <div style="max-width:760px;margin:0 auto;">
-    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.2;margin:0 0 40px;color:#2A2521;text-align:center;">คำถามที่พบบ่อยก่อนเรียนฝึกหมา</h2>
+    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.2;margin:0 0 40px;color:#2A2521;text-align:center;">{h2}</h2>
     <div style="display:flex;flex-direction:column;gap:12px;">
       {faqs.map((f) => (
         <details style="background:#fff;border:1px solid rgba(140,120,80,.16);border-radius:16px;padding:2px 22px;">
@@ -77,7 +73,7 @@ const faqSchema = {
           <p style="font-size:15px;color:#6b6157;line-height:1.75;margin:0 0 14px;">{f.a}</p>
           {f.link && (
             <p style="margin:0 0 18px;">
-              <a href={f.link.href} style="color:#8A6A18;font-weight:600;font-size:14.5px;text-decoration:none;">อ่านเพิ่มเติม: {f.link.label} →</a>
+              <a href={f.link.href} style="color:#8A6A18;font-weight:600;font-size:14.5px;text-decoration:none;">{readMore}{f.link.label} →</a>
             </p>
           )}
         </details>

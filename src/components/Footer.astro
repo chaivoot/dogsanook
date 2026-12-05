@@ -1,40 +1,69 @@
 ---
 import { site } from '../config/site';
-const year = 2568; // พ.ศ. — matches the mockup
-// Service-area links: a zone with a landing page (site.zonePages) links to it.
-const zoneLinks = site.zones.map((z) => ({ name: z, href: site.zonePages[z] ?? null }));
+import { zoneLabel, type Lang } from '../i18n';
+// Service-area links: Thai footer links each zone to its landing page. English
+// (phase 1) shows romanized zone names as plain text (zone pages not translated
+// yet). Legal pages (terms/privacy) are Thai-only for now and shared.
+interface Props { lang?: Lang }
+const { lang = 'th' } = Astro.props;
+const zoneLinks = site.zones.map((z) => ({
+  name: zoneLabel(z, lang),
+  href: lang === 'th' ? (site.zonePages[z] ?? null) : null,
+}));
+const copy = {
+  th: {
+    tagline: 'ครูฝึกสุนัขถึงบ้าน กรุงเทพฯ · เล่นไปฝึกไป ไม่ดุ ไม่บังคับ',
+    servingPre: 'ให้บริการโซน', servingPost: ' และพื้นที่ใกล้เคียง',
+    contact: 'ติดต่อ:', lineLabel: `LINE ${site.lineOaId}`, callLabel: `โทร ${site.phone}`,
+    hours: site.hours,
+    nav: [
+      { href: '/', label: 'หน้าแรก' },
+      { href: '/course', label: 'ฝึกสุนัข 10 เกม' },
+      { href: '/dog-trainer', label: 'เกี่ยวกับครูฝึก' },
+      { href: '/mommam', label: 'โปรไฟล์การเรียนมอมแมม' },
+      { href: '/blog', label: 'บทความฝึกสุนัข' },
+    ],
+    terms: 'ข้อกำหนดและเงื่อนไข', privacy: 'นโยบายความเป็นส่วนตัว',
+    year: 2568,
+  },
+  en: {
+    tagline: 'In-home dog trainer, Bangkok · games-based, force-free',
+    servingPre: 'Serving ', servingPost: ' and nearby areas',
+    contact: 'Contact:', lineLabel: `LINE ${site.lineOaId}`, callLabel: `Call ${site.phone}`,
+    hours: site.hoursEn,
+    nav: [
+      { href: '/en', label: 'Home' },
+    ],
+    terms: 'Terms & Conditions', privacy: 'Privacy Policy',
+    year: 2025,
+  },
+}[lang];
 ---
 <footer style="background:#201C19;color:rgba(251,248,241,.7);padding:36px clamp(16px,4vw,48px);text-align:center;font-size:13.5px;">
-  <p style="margin:0 0 6px;">ครูฝึกสุนัขถึงบ้าน กรุงเทพฯ · เล่นไปฝึกไป ไม่ดุ ไม่บังคับ</p>
+  <p style="margin:0 0 6px;">{copy.tagline}</p>
   <p style="margin:0 0 6px;">
-    ให้บริการโซน{zoneLinks.map((z, i) => (
+    {copy.servingPre}{zoneLinks.map((z, i) => (
       <>{i > 0 ? ' · ' : ''}{z.href ? <a href={z.href} style="color:#F4C13C;">{z.name}</a> : <span>{z.name}</span>}</>
-    ))} และพื้นที่ใกล้เคียง
+    ))}{copy.servingPost}
   </p>
   <p style="margin:0 0 6px;">
-    ติดต่อ:
-    <a href={site.lineUrl} target="_blank" rel="noopener" style="color:#F4C13C;">LINE {site.lineOaId}</a>
+    {copy.contact}
+    <a href={site.lineUrl} target="_blank" rel="noopener" style="color:#F4C13C;">{copy.lineLabel}</a>
     ·
-    <a href={`tel:${site.phoneTel}`} style="color:#F4C13C;">โทร {site.phone}</a>
+    <a href={`tel:${site.phoneTel}`} style="color:#F4C13C;">{copy.callLabel}</a>
   </p>
-  {site.hours && <p style="margin:0 0 6px;">🕚 {site.hours}</p>}
-  <nav aria-label="ลิงก์ภายในเว็บไซต์" style="margin:14px 0 6px;line-height:2;">
-    <a href="/" style="color:#F4C13C;">หน้าแรก</a>
-    ·
-    <a href="/course" style="color:#F4C13C;">ฝึกสุนัข 10 เกม</a>
-    ·
-    <a href="/dog-trainer" style="color:#F4C13C;">เกี่ยวกับครูฝึก</a>
-    ·
-    <a href="/mommam" style="color:#F4C13C;">โปรไฟล์การเรียนมอมแมม</a>
-    ·
-    <a href="/blog" style="color:#F4C13C;">บทความฝึกสุนัข</a>
+  {copy.hours && <p style="margin:0 0 6px;">🕚 {copy.hours}</p>}
+  <nav aria-label={lang === 'en' ? 'Site links' : 'ลิงก์ภายในเว็บไซต์'} style="margin:14px 0 6px;line-height:2;">
+    {copy.nav.map((l, i) => (
+      <>{i > 0 ? ' · ' : ''}<a href={l.href} style="color:#F4C13C;">{l.label}</a></>
+    ))}
   </nav>
   <p style="margin:0 0 6px;">
-    <a href="/terms" style="color:rgba(251,248,241,.7);">ข้อกำหนดและเงื่อนไข</a>
+    <a href="/terms" style="color:rgba(251,248,241,.7);">{copy.terms}</a>
     ·
-    <a href="/privacy" style="color:rgba(251,248,241,.7);">นโยบายความเป็นส่วนตัว</a>
+    <a href="/privacy" style="color:rgba(251,248,241,.7);">{copy.privacy}</a>
   </p>
-  <p style="margin:0 0 6px;">© {year} dogsanook.com</p>
+  <p style="margin:0 0 6px;">© {copy.year} dogsanook.com</p>
   <p style="margin:0;font-size:12.5px;opacity:.75;">
     Developed by <a href="https://fundamental.co.th" target="_blank" rel="noopener" style="color:#F4C13C;">Fundamental</a>
   </p>

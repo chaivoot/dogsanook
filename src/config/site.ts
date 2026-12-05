@@ -111,6 +111,7 @@ export const site = {
 
   // Business hours: open 11:00–19:00, closed Wed & Sat.
   hours: 'เปิด 11:00–19:00 · หยุดพุธ และ เสาร์',
+  hoursEn: 'Open 11:00–19:00 · closed Wed & Sat',
   hoursSpec: {
     days: ['Monday', 'Tuesday', 'Thursday', 'Friday', 'Sunday'],
     opens: '11:00',
