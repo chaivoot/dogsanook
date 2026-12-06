@@ -1,17 +1,40 @@
 ---
 import { site } from '../config/site';
+import { type Lang } from '../i18n';
 // Every "แอด LINE" CTA on the site opens the LINE OA (site.lineUrl) directly.
+interface Props { lang?: Lang }
+const { lang = 'th' } = Astro.props;
+const copy = {
+  th: {
+    logoAlt: 'โลโก้ หมาสนุก',
+    h2a: 'พร้อมให้น้องหมาเริ่ม', h2em: 'เล่นไปฝึกไป', h2b: 'หรือยัง?',
+    line: 'แอด LINE ปรึกษาฟรี',
+    call: `โทร ${site.phone}`,
+    callNote: 'สะดวกโทรมากกว่า? โทรได้เลยในเวลาทำการ',
+    zone: '📍 กรุงเทพกรีฑา · รามคำแหง · พระราม 9 · ลาดกระบัง · บางพลี · สุวรรณภูมิ',
+    hours: site.hours,
+  },
+  en: {
+    logoAlt: 'dogsanook logo',
+    h2a: 'Ready for your dog to start ', h2em: 'learning through play', h2b: '?',
+    line: 'Add LINE — free consult',
+    call: `Call ${site.phone}`,
+    callNote: "Prefer to call? We're available during business hours.",
+    zone: '📍 Krungthep Kreetha · Ramkhamhaeng · Rama 9 · Lat Krabang · Bang Phli · Suvarnabhumi',
+    hours: site.hoursEn,
+  },
+}[lang];
 ---
 <section id="line" data-reveal style="background:linear-gradient(180deg,#2A2521 0%,#201C19 100%);color:#FBF8F1;padding:clamp(48px,7vw,84px) clamp(16px,4vw,48px);text-align:center;">
   <div style="max-width:720px;margin:0 auto;">
-    <img src="/uploads/logo-gold-mark.png" alt="โลโก้ หมาสนุก" width="132" height="132" style="width:132px;height:132px;margin:0 auto 20px;display:block;" />
-    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.25;margin:0 0 22px;color:#FBF8F1;text-wrap:balance;">พร้อมให้น้องหมาเริ่ม<span style="color:#F4C13C;">เล่นไปฝึกไป</span>หรือยัง?</h2>
+    <img src="/uploads/logo-gold-mark.png" alt={copy.logoAlt} width="132" height="132" style="width:132px;height:132px;margin:0 auto 20px;display:block;" />
+    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.25;margin:0 0 22px;color:#FBF8F1;text-wrap:balance;">{copy.h2a}<span style="color:#F4C13C;">{copy.h2em}</span>{copy.h2b}</h2>
     <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;">
-      <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold" style="font-size:18px;padding:17px 34px;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 4px 0 #DFA714'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 0 #DFA714'"><span style="font-size:20px;">💬</span> แอด LINE ปรึกษาฟรี</a>
-      <a href={`tel:${site.phoneTel}`} style="display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;font-weight:700;font-size:17px;padding:16px 28px;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 #1aa851;transition:transform .15s,box-shadow .15s;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 3px 0 #1aa851'" onmouseout="this.style.transform='';this.style.boxShadow='0 5px 0 #1aa851'"><span style="font-size:18px;">📞</span> โทร {site.phone}</a>
+      <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold" style="font-size:18px;padding:17px 34px;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 4px 0 #DFA714'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 0 #DFA714'"><span style="font-size:20px;">💬</span> {copy.line}</a>
+      <a href={`tel:${site.phoneTel}`} style="display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#fff;font-weight:700;font-size:17px;padding:16px 28px;border-radius:999px;text-decoration:none;box-shadow:0 5px 0 #1aa851;transition:transform .15s,box-shadow .15s;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 3px 0 #1aa851'" onmouseout="this.style.transform='';this.style.boxShadow='0 5px 0 #1aa851'"><span style="font-size:18px;">📞</span> {copy.call}</a>
     </div>
-    <p style="font-size:14px;color:rgba(251,248,241,.7);margin:16px 0 0;">สะดวกโทรมากกว่า? โทรได้เลยในเวลาทำการ</p>
-    <p style="font-size:15px;color:rgba(251,248,241,.8);margin:14px 0 0;">📍 กรุงเทพกรีฑา · รามคำแหง · พระราม 9 · ลาดกระบัง · บางพลี · สุวรรณภูมิ</p>
-    {site.hours && <p style="font-size:15px;color:rgba(251,248,241,.8);margin:6px 0 0;">🕚 {site.hours}</p>}
+    <p style="font-size:14px;color:rgba(251,248,241,.7);margin:16px 0 0;">{copy.callNote}</p>
+    <p style="font-size:15px;color:rgba(251,248,241,.8);margin:14px 0 0;">{copy.zone}</p>
+    {copy.hours && <p style="font-size:15px;color:rgba(251,248,241,.8);margin:6px 0 0;">🕚 {copy.hours}</p>}
   </div>
 </section>

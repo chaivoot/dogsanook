@@ -1,13 +1,30 @@
 ---
-const steps = [
-  { n: '01', title: 'แอด LINE เล่าเรื่องน้อง', body: 'ทักมาเล่าปัญหา เราตอบเอง ปรึกษาฟรี' },
-  { n: '02', title: 'นัดประเมิน + วางแผนถึงบ้าน', body: 'เจอน้องตัวจริง ประเมิน แล้ววางแผนเฉพาะตัว' },
-  { n: '03', title: 'เริ่มคอร์สเล่นไปฝึกไป', body: 'ลงมือฝึกจริง สนุกทั้งคนทั้งหมา' },
-];
+import { type Lang } from '../i18n';
+interface Props { lang?: Lang }
+const { lang = 'th' } = Astro.props;
+const copy = {
+  th: {
+    h2: 'เริ่มฝึกหมายังไง',
+    steps: [
+      { n: '01', title: 'แอด LINE เล่าเรื่องน้อง', body: 'ทักมาเล่าปัญหา เราตอบเอง ปรึกษาฟรี' },
+      { n: '02', title: 'นัดประเมิน + วางแผนถึงบ้าน', body: 'เจอน้องตัวจริง ประเมิน แล้ววางแผนเฉพาะตัว' },
+      { n: '03', title: 'เริ่มคอร์สเล่นไปฝึกไป', body: 'ลงมือฝึกจริง สนุกทั้งคนทั้งหมา' },
+    ],
+  },
+  en: {
+    h2: 'How to get started',
+    steps: [
+      { n: '01', title: 'Add LINE, tell us about your dog', body: 'Message us about what’s going on — we reply ourselves, free consult' },
+      { n: '02', title: 'Book an in-home assessment + plan', body: 'We meet your dog, assess, then build a plan just for them' },
+      { n: '03', title: 'Start the games-based course', body: 'Hands-on training — fun for dog and human alike' },
+    ],
+  },
+}[lang];
+const steps = copy.steps;
 ---
 <section data-reveal style="background:#FBF8F1;padding:clamp(40px,6vw,76px) clamp(16px,4vw,48px);">
   <div style="max-width:1000px;margin:0 auto;">
-    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.2;margin:0 0 46px;color:#2A2521;text-align:center;">เริ่มฝึกหมายังไง</h2>
+    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.2;margin:0 0 46px;color:#2A2521;text-align:center;">{copy.h2}</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;">
       {steps.map((s) => (
         <div style="text-align:center;padding:0 10px;">

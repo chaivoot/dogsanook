@@ -6,6 +6,7 @@ import '../styles/tokens.css';
 import SeoSchema from '../components/SeoSchema.astro';
 import StickyLineCTA from '../components/StickyLineCTA.astro';
 import { seo as defaultSeo, site } from '../config/site';
+import { ogLocale, type Lang } from '../i18n';
 
 interface Props {
   title?: string;
@@ -16,6 +17,11 @@ interface Props {
   includeBusinessSchema?: boolean;
   /** Gated/unlisted pages (e.g. the LINE-only guide) — keep out of Google. */
   noindex?: boolean;
+  /** Page language — drives <html lang>, og:locale and hreflang. */
+  lang?: Lang;
+  /** When a page exists in both languages, pass BOTH clean paths to emit
+   *  reciprocal hreflang tags (th + en + x-default=th). */
+  alternates?: { th: string; en: string };
 }
 const {
   title = defaultSeo.title,
@@ -24,21 +30,32 @@ const {
   path = Astro.url.pathname,
   includeBusinessSchema = false,
   noindex = false,
+  lang = 'th',
+  alternates,
 } = Astro.props;
 
 const canonical = new URL(path, site.domain).href;
 const ogImageAbs = new URL(ogImage, site.domain).href;
+const altTh = alternates ? new URL(alternates.th, site.domain).href : null;
+const altEn = alternates ? new URL(alternates.en, site.domain).href : null;
 ---
 <!doctype html>
-<html lang="th">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={defaultSeo.keywords.join(', ')} />
+    {lang === 'th' && <meta name="keywords" content={defaultSeo.keywords.join(', ')} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
+    {altTh && altEn && (
+      <>
+        <link rel="alternate" hreflang="th" href={altTh} />
+        <link rel="alternate" hreflang="en" href={altEn} />
+        <link rel="alternate" hreflang="x-default" href={altTh} />
+      </>
+    )}
     <link rel="alternate" type="application/rss+xml" title={`${site.name} — บทความฝึกสุนัข และสุขภาพน้องหมา`} href="/rss.xml" />
     <!-- Favicon = teal brand mark (หมาสนุก circle). .ico at root covers the
          default /favicon.ico request; sized PNGs for crisp tabs + iOS. -->
@@ -49,12 +66,13 @@ const ogImageAbs = new URL(ogImage, site.domain).href;
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={lang === 'en' ? site.nameEn : site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageAbs} />
-    <meta property="og:locale" content="th_TH" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {alternates && <meta property="og:locale:alternate" content={ogLocale[lang === 'th' ? 'en' : 'th']} />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -108,7 +126,7 @@ const ogImageAbs = new URL(ogImage, site.domain).href;
   </head>
   <body>
     <slot />
-    <StickyLineCTA />
+    <StickyLineCTA lang={lang} />
 
     <!-- Scroll-reveal (respects prefers-reduced-motion; CSS guarantees the
          reduced-motion fallback so content is never hidden without JS). -->
