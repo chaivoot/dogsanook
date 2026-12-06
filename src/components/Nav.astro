@@ -2,8 +2,11 @@
 import { site } from '../config/site';
 import { localizedPath, type Lang } from '../i18n';
 // Responsive nav: inline links on desktop, a CSS-only hamburger on mobile
-// (checkbox toggle — no JS, works even with scripting off). Fixes the wrap
-// where the wordmark + links overflowed on narrow screens.
+// (checkbox toggle — no JS, works even with scripting off).
+//
+// The language switch stays OUT of the hamburger: on mobile it sits in the top
+// bar next to the burger (always reachable); on desktop it sits inline with the
+// links. Two instances, one shown per breakpoint, keep the CSS simple.
 //
 // Bilingual: `lang` picks the labels + link targets. English links point at
 // anchors on the English landing (not the Thai sub-pages, which aren't
@@ -28,6 +31,7 @@ const copy = {
     ],
     line: 'แอด LINE',
     switchLabel: 'EN',
+    switchAria: 'Switch to English',
   },
   en: {
     brand: site.nameEn,
@@ -41,6 +45,7 @@ const copy = {
     ],
     line: 'Add LINE',
     switchLabel: 'ไทย',
+    switchAria: 'Switch to Thai',
   },
 }[lang];
 
@@ -53,13 +58,18 @@ const toggleHref = switchHref ?? localizedPath('/', lang === 'th' ? 'en' : 'th')
   </a>
 
   <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden />
-  <label for="nav-toggle" class="nav-burger" aria-label={copy.burger}>
-    <span></span><span></span><span></span>
-  </label>
+
+  <!-- Top-bar actions (mobile): language switch always visible + burger -->
+  <div class="nav-bar-actions">
+    <a href={toggleHref} class="nav-lang nav-lang--bar" aria-label={copy.switchAria}>🌐 {copy.switchLabel}</a>
+    <label for="nav-toggle" class="nav-burger" aria-label={copy.burger}>
+      <span></span><span></span><span></span>
+    </label>
+  </div>
 
   <div class="nav-links">
     {copy.links.map((l) => <a href={l.href}>{l.label}</a>)}
-    <a href={toggleHref} class="nav-lang" aria-label={lang === 'th' ? 'Switch to English' : 'Switch to Thai'}>🌐 {copy.switchLabel}</a>
+    <a href={toggleHref} class="nav-lang nav-lang--menu" aria-label={copy.switchAria}>🌐 {copy.switchLabel}</a>
     <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold nav-line">
       <span aria-hidden="true">💬</span> {copy.line}
     </a>
@@ -123,11 +133,22 @@ const toggleHref = switchHref ?? localizedPath('/', lang === 'th' ? 'en' : 'th')
     box-shadow: 0 4px 0 var(--gold-deep);
     white-space: nowrap;
   }
+  /* Desktop: the language switch lives inline with the links; the top-bar
+     actions cluster (mobile burger + switch) is hidden. */
+  .nav-bar-actions { display: none; }
   .nav-burger { display: none; }
 
-  /* Mobile: collapse links behind a hamburger toggle */
+  /* Mobile: collapse links behind a hamburger, but keep the language switch
+     visible in the top bar next to the burger. */
   @media (max-width: 720px) {
     .nav { flex-wrap: wrap; }
+    .nav-brand { margin-right: auto; }
+    .nav-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-lang--menu { display: none; }
     .nav-burger {
       display: flex;
       flex-direction: column;
@@ -160,19 +181,16 @@ const toggleHref = switchHref ?? localizedPath('/', lang === 'th' ? 'en' : 'th')
       border-radius: 10px;
       font-size: 16px;
     }
-    .nav-lang {
-      align-self: flex-start;
-    }
     .nav-line {
       align-self: flex-start;
       margin-top: 4px;
     }
     /* burger → X when open */
-    .nav-toggle:checked ~ .nav-burger span:nth-child(1) {
+    .nav-toggle:checked ~ .nav-bar-actions .nav-burger span:nth-child(1) {
       transform: translateY(7.5px) rotate(45deg);
     }
-    .nav-toggle:checked ~ .nav-burger span:nth-child(2) { opacity: 0; }
-    .nav-toggle:checked ~ .nav-burger span:nth-child(3) {
+    .nav-toggle:checked ~ .nav-bar-actions .nav-burger span:nth-child(2) { opacity: 0; }
+    .nav-toggle:checked ~ .nav-bar-actions .nav-burger span:nth-child(3) {
       transform: translateY(-7.5px) rotate(-45deg);
     }
   }
