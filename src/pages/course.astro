@@ -72,7 +72,7 @@ const allGames = [...games, finale];
             <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;color:#2A2521;margin:0;">Complete · 6 ครั้ง</h3>
             <span style="background:#F4C13C;color:#20302F;font-weight:700;font-size:12px;padding:3px 12px;border-radius:999px;">⭐ คุ้มสุด</span>
           </div>
-          <p style="font-size:15px;color:#5a5249;line-height:1.75;margin:0 0 14px;">ครบทั้ง 10 เกมของหมาสนุก — กดชื่อเกมเพื่อดูรายละเอียดแต่ละเกมด้านล่าง</p>
+          <p style="font-size:15px;color:#5a5249;line-height:1.75;margin:0 0 14px;">ครอบคลุมเกมหลักของหมาสนุก ครูเลือกและปรับเกมให้เหมาะกับน้องแต่ละตัว — ดูเกมทั้งหมดในคอร์สได้ด้านล่าง (กดชื่อเกมเพื่อดูรายละเอียด)</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
             {allGames.map((g) => (
               <a href={`#game-${g.n}`} style="display:block;background:#F2E9D8;border:1px solid rgba(140,120,80,.18);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;color:#2A2521;text-decoration:none;"><span style="color:#DFA714;font-family:'Prompt',sans-serif;font-weight:700;">{g.n}</span> {g.name} →</a>
