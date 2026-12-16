@@ -74,6 +74,8 @@ draft: false
 
 และอย่าลืมว่า ต่อให้จัดพื้นที่ดีแค่ไหน เราก็ยังต้องขยันเล่นกับน้องด้วย เพราะการเล่นคือทางออกของพลังงานที่ดีที่สุดสำหรับลูกหมา
 
+ถ้าอยากให้เราไป[ช่วยฝึกลูกหมาถึงบ้าน](/) ทั้งเรื่องการกัดและมารยาทพื้นฐานอื่น ๆ ทักมาเล่าเรื่องน้องทาง LINE ได้เลยครับ
+
 ## อ้างอิง
 
 American Kennel Club. Puppy Teething and Nipping: A Survival Guide. [akc.org](https://www.akc.org/expert-advice/health/puppy-teething-and-nipping/)

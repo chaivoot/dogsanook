@@ -47,6 +47,8 @@ draft: false
 
 ลองเปลี่ยนมุมมองดูครับ ในจังหวะที่น้องไม่ได้ทำอะไร จริง ๆ แล้วเขากำลังทำสิ่งที่เราอยากได้ที่สุดอยู่ อย่าปล่อยให้จังหวะทองนั้นผ่านไปเฉย ๆ
 
+ถ้าอยากให้เราไป[ช่วยฝึกน้องให้สงบได้เองถึงบ้าน](/) ทักมาเล่าเรื่องน้องทาง LINE ได้เลยครับ
+
 ## อ้างอิง
 
 VCA Animal Hospitals เรื่อง Reward-Based Training และ Capturing Behavior [vcahospitals.com](https://vcahospitals.com/know-your-pet)
