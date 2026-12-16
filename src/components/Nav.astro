@@ -21,7 +21,9 @@ const { lang = 'th', switchHref } = Astro.props;
 const copy = {
   th: {
     brand: site.name,
-    brandHref: '/#top',
+    // Clean root link (no #fragment) so every page passes a strong, unambiguous
+    // internal link to the homepage canonical.
+    brandHref: '/',
     logoAlt: 'โลโก้ หมาสนุก — มอมแมม',
     burger: 'เปิด/ปิดเมนู',
     links: [
@@ -35,7 +37,7 @@ const copy = {
   },
   en: {
     brand: site.nameEn,
-    brandHref: '/en#top',
+    brandHref: '/en',
     logoAlt: 'dogsanook logo — Mommam',
     burger: 'Toggle menu',
     links: [
