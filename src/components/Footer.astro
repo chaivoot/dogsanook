@@ -4,8 +4,11 @@ import { zoneLabel, type Lang } from '../i18n';
 // Service-area links: Thai footer links each zone to its landing page. English
 // (phase 1) shows romanized zone names as plain text (zone pages not translated
 // yet). Legal pages (terms/privacy) are Thai-only for now and shared.
-interface Props { lang?: Lang }
-const { lang = 'th' } = Astro.props;
+// The "Developed by chaivoot" text shows on every page; `credit` makes the
+// chaivoot name a link to chaivoot.com, and is passed only by the homepage —
+// so the outbound link appears on the front page only, plain text elsewhere.
+interface Props { lang?: Lang; credit?: boolean }
+const { lang = 'th', credit = false } = Astro.props;
 const zoneLinks = site.zones.map((z) => ({
   name: zoneLabel(z, lang),
   href: lang === 'th' ? (site.zonePages[z] ?? null) : null,
@@ -65,6 +68,8 @@ const copy = {
   </p>
   <p style="margin:0 0 6px;">© {copy.year} dogsanook.com</p>
   <p style="margin:0;font-size:12.5px;opacity:.75;">
-    Developed by <a href="https://fundamental.co.th" target="_blank" rel="noopener" style="color:#F4C13C;">Fundamental</a>
+Developed by {credit
+      ? <a href="https://chaivoot.com" target="_blank" rel="noopener" style="color:#F4C13C;">chaivoot</a>
+      : <span style="color:#F4C13C;">chaivoot</span>}
   </p>
 </footer>
