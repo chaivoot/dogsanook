@@ -186,7 +186,7 @@ Palette อิงโลโก้จริง (teal + gold):
 - [ ] รูปครู + มอมแมม
 - [ ] ไฟล์ของแจกฟรี (hand target)
 - [ ] รีวิวลูกค้า (ทยอยเติมหลังรับงาน)
-- [ ] Google Business Profile: SAB, ซ่อนที่อยู่, category "Dog trainer", พื้นที่ตรงกับ schema
+- [ ] Google Business Profile: category "Dog trainer", พื้นที่ตรงกับ schema · **ที่อยู่ = เปิดเผยได้แล้ว (ธ.ค. 2026)** เพราะมีลูกค้ามาฝึกที่บ้านครูด้วย (ไม่ใช่ถึงบ้านลูกค้าอย่างเดียว) → **ไม่ต้องซ่อนที่อยู่/ทำ SAB แล้ว** · ที่อยู่ใน JSON-LD ต้องตรงกับ GBP ทุกตัวอักษร
 - [ ] **Footer credit ชั่วคราว (ธ.ค. 2026):** ตอนนี้ footer = "Developed by Fundamental" (ทุกหน้า) + "หมาสนุก ดำเนินการโดย Fundamental Co., Ltd." เพื่อใช้ยืนยันบัญชีรับรอง LINE OA (ใบสมัคร 812810841) — **พอ LINE verify ผ่านแล้ว ให้เปลี่ยน credit กลับเป็น "Developed by chaivoot"** โดยลิงก์ไป chaivoot.com **เฉพาะหน้าแรก** (ข้อความโชว์ทุกหน้า, หน้าอื่นเป็น text ไม่มีลิงก์ — ดูโค้ดเดิมใน PR #208: prop `credit` ใน `Footer.astro` + `<Footer credit />` ใน `index.astro`) เพื่อ backlink ไป chaivoot.com
 
 ---
