@@ -97,6 +97,17 @@ export const site = {
   reviewRating: '5.0',
   reviewCount: 35,
 
+  // Public business address (JSON-LD PostalAddress). Must match the Google
+  // Business Profile address character for character (NAP consistency) — copied
+  // from GBP > Business information > Location, Dec 2026. Edit both together.
+  address: {
+    streetAddress: '99/239 BaanKlangmuang Soi.Kanchanapisek 23, Tubchang',
+    addressLocality: 'Sapansoong',
+    addressRegion: 'Bangkok',
+    postalCode: '10250',
+    addressCountry: 'TH',
+  },
+
   // Hero recall clip — metadata for VideoObject schema (helps Google index
   // the video + become eligible for a video thumbnail in search results).
   heroVideo: {
