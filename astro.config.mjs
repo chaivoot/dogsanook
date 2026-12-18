@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import rehypeSourceNote from './src/plugins/rehype-source-note.mjs';
 
 // Static marketing site (Astro) for dogsanook.com.
 // Deployed on Vercel (framework auto-detected → `astro build` → dist/).
@@ -18,5 +19,10 @@ export default defineConfig({
   },
   build: {
     inlineStylesheets: 'auto',
+  },
+  // Every blog post gets a "written and published at dogsanook.com" line
+  // mid-article (anti-scraper attribution). See src/plugins/rehype-source-note.mjs.
+  markdown: {
+    rehypePlugins: [rehypeSourceNote],
   },
 });
