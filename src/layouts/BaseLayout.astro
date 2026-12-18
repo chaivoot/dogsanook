@@ -50,22 +50,28 @@ const altEn = alternates ? new URL(alternates.en, site.domain).href : null;
         hosts, so it never touches dogsanook.com, *.vercel.app previews, local
         dev, or real subdomains. A static ripper that strips JS won't run it —
         the correct canonical tag + a DMCA stay the primary defence — but this
-        breaks live mirrors and reinforces who the original is. */}
+        breaks live mirrors and reinforces who the original is.
+        The domain is assembled at runtime (D) ON PURPOSE: the tq88 cloner does a
+        raw find-replace of the literal domain string, which would turn this
+        check into "is this tq88?" and disable it on the copy. Never write the
+        domain as one literal string inside this script. */}
     <script is:inline>
       (function () {
         try {
+          var D = ['dogsanook', 'com'].join('.');
+          var V = '.vercel.app';
           var h = location.hostname;
           var ours =
-            h === 'dogsanook.com' ||
+            h === D ||
             h === 'localhost' ||
             h === '127.0.0.1' ||
-            h.slice(-13) === '.vercel.app' ||
-            h.slice(-14) === '.dogsanook.com';
+            h.slice(-V.length) === V ||
+            h.slice(-(D.length + 1)) === '.' + D;
           if (!ours) {
             var p = location.pathname
               .replace(/index\.html$/, '')
               .replace(/\.html$/, '');
-            location.replace('https://dogsanook.com' + p + location.search);
+            location.replace('https://' + D + p + location.search);
           }
         } catch (e) {}
       })();
@@ -118,9 +124,11 @@ const altEn = alternates ? new URL(alternates.en, site.domain).href : null;
 
     {/* Google Analytics 4 — cookieless (client_storage:'none' → no _ga cookie,
         so the "no cookies" privacy policy stays true, no consent banner needed).
-        Runs only on the live domain, not localhost or Vercel preview. */}
+        Runs only on the live domain, not localhost or Vercel preview.
+        Domain assembled at runtime so a cloner's find-replace can't retarget
+        this gate to its own host (it did: tq88 was sending hits to our GA4). */}
     <script define:vars={{ gaId: site.gaId }}>
-      if (gaId && location.hostname === 'dogsanook.com') {
+      if (gaId && location.hostname === ['dogsanook', 'com'].join('.')) {
         const s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
