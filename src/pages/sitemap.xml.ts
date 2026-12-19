@@ -40,6 +40,7 @@ export const GET: APIRoute = async () => {
     }),
     // /hand-target is intentionally excluded — it's a LINE-only gated guide (noindex).
     { loc: `${site.domain}/blog`, priority: '0.8' },
+    { loc: `${site.domain}/gear`, priority: '0.5' },
     { loc: `${site.domain}/terms`, priority: '0.3' },
     { loc: `${site.domain}/privacy`, priority: '0.3' },
     ...posts.map((p) => ({

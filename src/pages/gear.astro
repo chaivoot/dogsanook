@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+/*
+ * /gear — "อุปกรณ์ที่ครูใช้จริง": affiliate page for Buildabond (a friend's
+ * Thai-made dog fitness & tug-toy brand). Thai only (owner's choice, Dec 2026).
+ *
+ * - Every outbound link carries ?ref=DOGSANOOK (Buildabond remembers it 30 days,
+ *   auto-applies 5% off at checkout, credits dogsanook 10% commission).
+ *   If a URL already has "?", append with "&ref=" instead.
+ * - Links are rel="sponsored" (we earn commission). Buildabond links back to us
+ *   from its footer; marking our side sponsored keeps this from reading as a
+ *   link exchange.
+ * - NOT on the homepage/nav: the landing page's single job is LINE sign-ups.
+ *   Linked from the footer only (+ at most one natural link per relevant post).
+ * - Copy guardrails (CLAUDE.md §9): never "สั่ง/คำสั่ง" for our method; the
+ *   Place Board is about the dog choosing to settle, not a "stay" command.
+ * - Prices are reference prices from Buildabond's Nov 2026 list; the shop can
+ *   change them, so the page says "ราคาจริงดูที่ร้าน".
+ */
+const SHOP = 'https://www.build-a-bond.com';
+const REF = 'DOGSANOOK';
+const withRef = (path: string) => `${SHOP}${path}${path.includes('?') ? '&' : '?'}ref=${REF}`;
+
+type Item = { slug: string; name: string; th: string; price: string; img: string; alt: string; use: string; tip?: string };
+
+const toys: Item[] = [
+  {
+    slug: 'flirt-pole', name: 'Flirt Pole', th: 'ไม้ล่อเหยื่อ', price: 'เริ่ม ฿790',
+    img: '/images/flirt-pole.jpg', alt: 'Flirt Pole ไม้ล่อเหยื่อสำหรับเล่นกับสุนัข Buildabond',
+    use: 'ใช้เป็นรางวัลที่สนุกกว่าขนม และเป็นเกมฝึกควบคุมตัวเอง น้องได้วิ่งไล่เหยื่อก็ต่อเมื่อเห็นสัญญาณ และพอเกมหยุด ก็ปล่อยเหยื่อเองเพื่อให้เกมได้ไปต่อ ผลาญพลังงานได้เยอะในพื้นที่ไม่กว้าง',
+    tip: 'ลูกหมาหรือน้องที่ข้อต่อยังไม่แข็งแรง ให้ลากเหยื่อต่ำ ๆ ช้า ๆ เลี่ยงการกระโดดและหักเลี้ยวแรง',
+  },
+  {
+    slug: 'bungee-pocket', name: 'Bungee Pocket', th: 'ของเล่นดึงขนแกะ พกพาได้', price: '฿1,550',
+    img: '/images/bungee-pocket.jpg', alt: 'Bungee Pocket ของเล่นดึงขนแกะพร้อมลูกบอลบันจี้ Buildabond',
+    use: 'ตัวเล็กพอใส่กระเป๋า ครูพกไปฝึกนอกบ้านเป็นรางวัลแทนขนม สายบันจี้ช่วยซับแรงกระชาก ถนอมทั้งข้อมือเจ้าของและคอของน้อง เหมาะกับเกมดึงสั้น ๆ ระหว่างฝึก',
+  },
+  {
+    slug: 'sheepskin-chaser', name: 'Sheepskin Chaser', th: 'ของเล่นวิ่งไล่ ยาว 112 ซม.', price: '฿1,450',
+    img: '/images/sheepskin-chaser.jpg', alt: 'Sheepskin Chaser ของเล่นดึงขนแกะแบบยาวสำหรับสุนัข Buildabond',
+    use: 'ด้ามยาวทำให้เหยื่ออยู่ห่างจากมือเรา น้องได้วิ่งไล่จริงจัง ครูใช้ในเกมเรียกกลับ: วิ่งกลับมาหาเจ้าของแล้วได้เล่นดึงต่อ น้องจะเรียนรู้ว่ากลับมาหาเรา = สนุกที่สุด',
+  },
+];
+
+const fitness: Item[] = [
+  {
+    slug: 'place-board', name: 'Place Board', th: 'แผ่นกระดาน "ที่ประจำ"', price: '฿1,890',
+    img: '/images/products/place-board-1.jpg', alt: 'Place Board แผ่นกระดานสำหรับฝึกสุนัข ผิวยางกันลื่น Buildabond',
+    use: 'เป็น "ที่ของน้อง" ที่ย้ายไปวางได้ทุกที่ สอนให้น้องเลือกขึ้นไปนอนรอเอง สงบได้แม้มีของล่อใจหรือมีแขกมาบ้าน อยู่นิ่งได้เพราะเข้าใจเอง ไม่ใช่เพราะถูกสั่ง ต่อกับฐานเป็นสะพานหรือทางลาดได้ด้วยแม่เหล็ก',
+  },
+  {
+    slug: 'target-box', name: 'Target Box', th: 'แท่นเป้าหมาย สูง 6 / 10 ซม.', price: 'เริ่ม ฿1,390',
+    img: '/images/products/target-box-1.jpg', alt: 'Target Box แท่นเป้าหมายสำหรับฝึกทรงตัวและกายบริหารสุนัข Buildabond',
+    use: 'สอนน้องวางเท้าหน้าบนแท่น แล้วเดินขาหลังหมุนรอบ เป็นกายบริหารพื้นฐานที่ช่วยให้น้องรู้จักขาหลังของตัวเอง ทรงตัวดี ข้อต่อแข็งแรง ใช้ในเกมกายบริหารของคอร์ส',
+  },
+  {
+    slug: 'narrow-target', name: 'Narrow Target', th: 'แท่นแคบ ยาว 25–45 ซม.', price: 'เริ่ม ฿390',
+    img: '/images/products/narrow-target-1.jpg', alt: 'Narrow Target แท่นแคบสำหรับฝึกทรงตัวสุนัข Buildabond',
+    use: 'พื้นที่แคบบังคับให้น้องคิดว่าจะวางเท้ายังไง ฝึกทรงตัวและสมาธิไปพร้อมกัน ราคาเริ่มต้นไม่สูง เหมาะเป็นชิ้นแรกสำหรับคนอยากลองกายบริหารกับน้องที่บ้าน',
+  },
+];
+
+const groups = [
+  { id: 'toys', title: 'ของเล่นดึง: รางวัลที่สนุกกว่าขนม', intro: 'หัวใจของเล่นไปฝึกไปคือ "รางวัลที่น้องอยากได้จริง" ของเล่นดึงทำให้เจ้าของกลายเป็นเพื่อนเล่นที่สนุกที่สุด ไม่ใช่แค่คนถือขนม', items: toys, all: withRef('/shop?cat=play') },
+  { id: 'fitness', title: 'อุปกรณ์ฟิตเนส: ร่างกายแข็งแรง ทรงตัวดี', intro: 'ไม้ยางพาราเกรดส่งออก ผิวยาง EPDM เกรดสนามเด็กเล่น ลายกันลื่น ใช้ทั้งฝึกสงบอยู่กับที่และกายบริหาร ให้น้องแข็งแรงอยู่กับเราไปนาน ๆ', items: fitness, all: withRef('/shop?cat=sb') },
+];
+---
+<BaseLayout
+  title="อุปกรณ์ฝึกสุนัขที่ครูใช้จริง ของเล่นดึง อุปกรณ์ฟิตเนสหมา | หมาสนุก"
+  description="อุปกรณ์ที่ครูหมาสนุกใช้ฝึกจริง ของเล่นดึง Flirt Pole แท่นฟิตเนส Place Board Target Box จาก Buildabond ผลิตในไทย สั่งผ่านลิงก์นี้ลด 5% อัตโนมัติ"
+  path="/gear"
+>
+  <Nav />
+
+  <header style="background:linear-gradient(180deg,#0E6360 0%,#0B4F4C 100%);color:#FBF8F1;padding:clamp(48px,7vw,88px) clamp(16px,4vw,48px) clamp(44px,6vw,72px);">
+    <div style="max-width:860px;margin:0 auto;text-align:center;">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(244,193,60,.16);border:1px solid rgba(244,193,60,.4);color:#F4C13C;font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px;margin-bottom:22px;">อุปกรณ์ที่ครูใช้จริง</div>
+      <h1 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,5vw,50px);line-height:1.25;margin:0 0 18px;color:#FBF8F1;text-wrap:balance;">อุปกรณ์ฝึกสุนัข<span style="color:#F4C13C;">ที่ครูใช้จริง</span></h1>
+      <p style="font-size:clamp(16px,2vw,18px);line-height:1.8;color:rgba(251,248,241,.9);margin:0 auto 22px;max-width:54ch;">ของเล่นและอุปกรณ์ที่ครูหมาสนุกหยิบมาใช้ตอนฝึกถึงบ้าน คัดเฉพาะชิ้นที่เข้ากับแนวเล่นไปฝึกไป ไม่ดุ ไม่บังคับ จาก Buildabond แบรนด์อุปกรณ์ฝึกและฟิตเนสสุนัขผลิตในไทย</p>
+      <div style="display:inline-block;background:#F4C13C;color:#20302F;font-weight:700;font-size:15px;padding:10px 18px;border-radius:12px;">สั่งผ่านลิงก์ในหน้านี้ ลด 5% อัตโนมัติ (โค้ด {REF})</div>
+    </div>
+  </header>
+
+  {groups.map((g, gi) => (
+    <section id={g.id} data-reveal style={`background:${gi % 2 ? '#E3F1EF' : '#FBF8F1'};padding:clamp(44px,6vw,80px) clamp(16px,4vw,48px);`}>
+      <div style="max-width:1040px;margin:0 auto;">
+        <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(24px,4vw,38px);line-height:1.25;margin:0 0 12px;color:#20302F;text-align:center;">{g.title}</h2>
+        <p style="text-align:center;font-size:16px;color:#4a5856;line-height:1.75;margin:0 auto 36px;max-width:58ch;">{g.intro}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+          {g.items.map((it) => (
+            <article style="background:#fff;border:1px solid rgba(14,99,96,.14);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px -20px rgba(32,48,47,.6);">
+              <div style="aspect-ratio:4/3;background:#E3F1EF;">
+                <img src={`${SHOP}${it.img}`} alt={it.alt} loading="lazy" decoding="async" width="800" height="600" style="width:100%;height:100%;object-fit:cover;display:block;" />
+              </div>
+              <div style="padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;">
+                <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;color:#0E6360;margin:0 0 2px;">{it.name}</h3>
+                <p style="font-size:14px;color:#6b7775;margin:0 0 12px;">{it.th} · <strong style="color:#20302F;">{it.price}</strong></p>
+                <p style="font-size:15px;color:#20302F;line-height:1.75;margin:0 0 12px;"><strong>ครูใช้ทำอะไร:</strong> {it.use}</p>
+                {it.tip && <p style="font-size:14px;color:#6b5a2a;background:#FFF6DC;border-radius:10px;padding:10px 12px;line-height:1.7;margin:0 0 12px;">💡 {it.tip}</p>}
+                <a href={withRef(`/products/${it.slug}`)} target="_blank" rel="sponsored noopener" data-partner-item={it.slug} style="margin-top:auto;display:inline-flex;justify-content:center;align-items:center;gap:8px;background:#178C88;color:#fff;font-weight:700;font-size:15.5px;padding:12px 18px;border-radius:999px;text-decoration:none;">ดู {it.name} ที่ร้าน Buildabond →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p style="text-align:center;margin:28px 0 0;"><a href={g.all} target="_blank" rel="sponsored noopener" data-partner-item={`all-${g.id}`} style="color:#0E6360;font-weight:600;">ดูสินค้าทั้งหมดในหมวดนี้ที่ Buildabond →</a></p>
+      </div>
+    </section>
+  ))}
+
+  <section data-reveal style="background:#FBF8F1;padding:clamp(36px,5vw,60px) clamp(16px,4vw,48px);">
+    <div style="max-width:760px;margin:0 auto;font-size:14.5px;color:#4a5856;line-height:1.8;">
+      <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;color:#20302F;margin:0 0 10px;">เรื่องที่ควรรู้ก่อนสั่ง</h2>
+      <ul style="margin:0;padding-left:20px;">
+        <li>อุปกรณ์ในหน้านี้เป็นของ Buildabond ครูใช้ฝึกจริง หมาสนุกได้ค่าแนะนำเล็กน้อยเมื่อสั่งผ่านลิงก์หรือโค้ด {REF} โดยราคาที่คุณจ่ายไม่เพิ่มขึ้น</li>
+        <li>สั่งซื้อ ชำระเงิน จัดส่ง และรับประกันสินค้า ดูแลโดย Buildabond ทั้งหมด สอบถามสินค้าทักร้านได้โดยตรง</li>
+        <li>ส่วนลด 5% ใส่ให้อัตโนมัติตอนชำระเงิน (ระบบจำไว้ 30 วัน) แต่จะไม่ลดซ้ำกับสินค้าในโปรคอมโบ หรือออร์เดอร์ที่ได้โปรซื้อครบยอดแล้ว</li>
+        <li>ราคาในหน้านี้เป็นราคาอ้างอิง ราคาจริงดูที่หน้าร้าน · สินค้าพร้อมส่งใช้เวลาทำผิวยาง 3-5 วันก่อนส่ง</li>
+        <li>ไม่ต้องมีอุปกรณ์ก็เรียนคอร์สกับครูได้ ครูใช้ของในบ้านแทนได้เกือบทุกเกม อุปกรณ์แค่ทำให้เล่นสนุกและต่อยอดง่ายขึ้น</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cta" data-reveal style="background:linear-gradient(180deg,#2A2521 0%,#201C19 100%);color:#FBF8F1;padding:clamp(56px,8vw,100px) clamp(16px,4vw,48px);text-align:center;">
+    <div style="max-width:700px;margin:0 auto;">
+      <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(24px,4.2vw,42px);line-height:1.3;margin:0 0 16px;color:#FBF8F1;text-wrap:balance;">มีอุปกรณ์แล้ว <span style="color:#F4C13C;">ไม่รู้จะเริ่มเล่นยังไง?</span></h2>
+      <p style="font-size:16px;line-height:1.75;color:rgba(251,248,241,.85);margin:0 auto 28px;max-width:46ch;">ครูฝึกถึงบ้าน พาคุณกับน้องเล่นเกมด้วยอุปกรณ์ที่มีจริง ทีละขั้น ทักมาเล่าเรื่องน้องได้เลย ปรึกษาฟรี</p>
+      <a href={site.lineUrl} target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:#F4C13C;color:#20302F;font-weight:700;font-size:18px;padding:16px 32px;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 #DFA714;"><span style="font-size:20px;">💬</span> แอด LINE ปรึกษาฟรี</a>
+      <p style="margin:18px 0 0;"><a href="/course" style="color:#F4C13C;">ดูคอร์ส 10 เกม เล่นไปฝึกไป →</a></p>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
