@@ -154,6 +154,14 @@ const altEn = alternates ? new URL(alternates.en, site.domain).href : null;
           window.gtag('event', 'add_line', { cta_location: location.pathname });
         } else if (href.indexOf('tel:') === 0) {
           window.gtag('event', 'phone_call', { cta_location: location.pathname });
+        } else if (href.indexOf('build-a-bond.com') > -1) {
+          // Affiliate click to Buildabond (/gear). Not a lead — keep it out of
+          // Ads conversions; it's for seeing which products get interest.
+          window.gtag('event', 'partner_click', {
+            partner: 'buildabond',
+            item: a.getAttribute('data-partner-item') || '',
+            cta_location: location.pathname,
+          });
         }
       }, true);
     </script>
