@@ -58,6 +58,17 @@ draft: false
 
 ถ้าน้องนั่งหรือหมอบไม่ได้ตอนตื่นเต้น ไม่ได้แปลว่าน้องดื้อ แค่เราเล่นแรงเกินไป ลดความตื่นเต้นของเกมลงอีกนิดก่อน
 
+<div style="display:flex;gap:14px;align-items:center;border:1px solid rgba(14,99,96,.18);border-radius:16px;background:#fff;padding:12px;margin:20px 0 6px;">
+  <a href="https://www.build-a-bond.com/products/sheepskin-chaser?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-mouthing-sheepskin-chaser" tabindex="-1" aria-hidden="true" style="flex:0 0 104px;display:block;"><img src="https://www.build-a-bond.com/images/sheepskin-chaser.jpg" alt="Sheepskin Chaser ของเล่นดึงขนแกะแบบยาว ให้ฟันน้องอยู่ห่างมือเจ้าของ" loading="lazy" decoding="async" width="104" height="104" style="width:104px;height:104px;object-fit:cover;border-radius:12px;margin:0;display:block;" /></a>
+  <div style="flex:1;min-width:0;">
+    <strong style="font-size:16.5px;"><a href="https://www.build-a-bond.com/products/sheepskin-chaser?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-mouthing-sheepskin-chaser" style="color:#0E6360;text-decoration:none;">Sheepskin Chaser · ยาว 112 ซม.</a></strong>
+    <span style="display:block;font-size:14.5px;line-height:1.65;margin:4px 0 8px;">ของเล่นดึงที่ครูใช้ในเกมนี้ ยาวพอให้ฟันน้องอยู่ห่างมือเราจริง ๆ ขนแกะนุ่มน่างับกว่ามือเยอะ ฿1,450</span>
+    <a href="https://www.build-a-bond.com/products/sheepskin-chaser?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-mouthing-sheepskin-chaser" style="display:inline-block;background:#178C88;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;text-decoration:none;">ดูที่ร้าน Buildabond →</a>
+  </div>
+</div>
+
+<p style="font-size:13px;color:#6b7775;line-height:1.7;margin:4px 0 0;">อุปกรณ์ที่ครูใช้จริง จาก Buildabond ผลิตในไทย · สั่งผ่านลิงก์นี้ลด 5% อัตโนมัติ (โค้ด DOGSANOOK) หมาสนุกได้ค่าแนะนำเล็กน้อยโดยราคาที่คุณจ่ายไม่เพิ่ม · <a href="/gear">ดูอุปกรณ์อื่นที่ครูใช้</a></p>
+
 ## ขั้นที่ 3 — ใช้ตอนน้องเริ่มงับมือจริง
 
 พอน้องนั่งหรือหมอบได้แม้ตอนตื่นเต้นนิด ๆ แล้ว เวลาน้องเริ่มคึกจะงับมือ ให้ทำแบบนี้

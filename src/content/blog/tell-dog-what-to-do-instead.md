@@ -33,6 +33,17 @@ draft: false
 
 ถ้ารอไปสอนเอาตอนน้องกำลังตื่นเต้นสุดขีด เขาจะยังไม่พร้อมรับสัญญาณใหม่ เหมือนสอนคนว่ายน้ำตอนกำลังจมน้ำ และทุกครั้งที่เขาไปนอนเบาะได้ในจังหวะนั้น อย่าลืม[ให้รางวัลความสงบตรงนั้น](/blog/reward-calm-behavior)ด้วย เพื่อให้น้องรู้ว่าการเลือกไปอยู่ในที่ของตัวเองเป็นเรื่องที่คุ้มค่า
 
+<div style="display:flex;gap:14px;align-items:center;border:1px solid rgba(14,99,96,.18);border-radius:16px;background:#fff;padding:12px;margin:20px 0 6px;">
+  <a href="https://www.build-a-bond.com/products/place-board?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-instead-place-board" tabindex="-1" aria-hidden="true" style="flex:0 0 104px;display:block;"><img src="https://www.build-a-bond.com/images/products/place-board-1.jpg" alt="Place Board แผ่นกระดานผิวยางกันลื่น ใช้เป็นที่ประจำให้สุนัขขึ้นไปนอนรอ" loading="lazy" decoding="async" width="104" height="104" style="width:104px;height:104px;object-fit:cover;border-radius:12px;margin:0;display:block;" /></a>
+  <div style="flex:1;min-width:0;">
+    <strong style="font-size:16.5px;"><a href="https://www.build-a-bond.com/products/place-board?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-instead-place-board" style="color:#0E6360;text-decoration:none;">Place Board · "ที่ประจำ" ของน้อง</a></strong>
+    <span style="display:block;font-size:14.5px;line-height:1.65;margin:4px 0 8px;">ใช้แทนเบาะได้ ขอบชัดจนน้องรู้เองว่าตอนนี้อยู่ "บนที่ของตัวเอง" หรือยัง ผิวยางกันลื่น ย้ายไปวางใกล้ประตูหรือมุมไหนของบ้านก็ได้ ฿1,890</span>
+    <a href="https://www.build-a-bond.com/products/place-board?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-instead-place-board" style="display:inline-block;background:#178C88;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;text-decoration:none;">ดูที่ร้าน Buildabond →</a>
+  </div>
+</div>
+
+<p style="font-size:13px;color:#6b7775;line-height:1.7;margin:4px 0 0;">อุปกรณ์ที่ครูใช้จริง จาก Buildabond ผลิตในไทย · สั่งผ่านลิงก์นี้ลด 5% อัตโนมัติ (โค้ด DOGSANOOK) หมาสนุกได้ค่าแนะนำเล็กน้อยโดยราคาที่คุณจ่ายไม่เพิ่ม · <a href="/gear">ดูอุปกรณ์อื่นที่ครูใช้</a></p>
+
 ## นี่ไม่ใช่การกดพฤติกรรม แต่คือการให้ทางเลือกที่ดีกว่า
 
 วิธีนี้ไม่ได้ไปกดหรือดุให้น้องหยุดเห่าด้วยความกลัว แต่เป็นการมอบทางเลือกที่ดีกว่าให้เขา น้องเลยได้เรียนรู้ว่าเมื่อเจอสถานการณ์ที่เคยทำให้ตื่นเต้น เขามีอะไรทำที่ทั้งง่ายและได้รางวัล ซึ่งเป็นคนละเรื่องกับการบังคับให้เงียบ
