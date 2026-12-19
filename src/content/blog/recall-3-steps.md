@@ -63,6 +63,17 @@ recall ที่ได้ผลจริงต้องมี **การรั�
 
 เสาทำหน้าที่แทนผู้ช่วยคนที่สอง ข้อควรระวังคือให้น้องใส่ **สายรัดอก (harness)** แทนปลอกคอ และเช็กว่าสายลื่นผ่านเสาได้ดี ไม่มีอะไรเกี่ยว พอปล่อยสาย น้องจะได้วิ่งออกมาได้ลื่น ๆ ไม่โดนกระตุก และทำในพื้นที่ปลอดภัย ห่างถนนเสมอ
 
+<div style="display:flex;gap:14px;align-items:center;border:1px solid rgba(14,99,96,.18);border-radius:16px;background:#fff;padding:12px;margin:20px 0 6px;">
+  <a href="https://www.build-a-bond.com/products/bungee-pocket?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-recall-bungee-pocket" tabindex="-1" aria-hidden="true" style="flex:0 0 104px;display:block;"><img src="https://www.build-a-bond.com/images/bungee-pocket.jpg" alt="Bungee Pocket ของเล่นดึงขนแกะขนาดพกพา ใช้เป็นรางวัลตอนสุนัขวิ่งกลับมาหา" loading="lazy" decoding="async" width="104" height="104" style="width:104px;height:104px;object-fit:cover;border-radius:12px;margin:0;display:block;" /></a>
+  <div style="flex:1;min-width:0;">
+    <strong style="font-size:16.5px;"><a href="https://www.build-a-bond.com/products/bungee-pocket?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-recall-bungee-pocket" style="color:#0E6360;text-decoration:none;">Bungee Pocket · ของเล่นดึงพกพา</a></strong>
+    <span style="display:block;font-size:14.5px;line-height:1.65;margin:4px 0 8px;">รางวัลตอนน้องวิ่งมาถึงตัว ตัวเล็กพอใส่กระเป๋า พกไปฝึกนอกบ้านได้ สายบันจี้ช่วยซับแรงกระชากตอนน้องพุ่งมางับ ฿1,550</span>
+    <a href="https://www.build-a-bond.com/products/bungee-pocket?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-recall-bungee-pocket" style="display:inline-block;background:#178C88;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;text-decoration:none;">ดูที่ร้าน Buildabond →</a>
+  </div>
+</div>
+
+<p style="font-size:13px;color:#6b7775;line-height:1.7;margin:4px 0 0;">อุปกรณ์ที่ครูใช้จริง จาก Buildabond ผลิตในไทย · สั่งผ่านลิงก์นี้ลด 5% อัตโนมัติ (โค้ด DOGSANOOK) หมาสนุกได้ค่าแนะนำเล็กน้อยโดยราคาที่คุณจ่ายไม่เพิ่ม · <a href="/gear">ดูอุปกรณ์อื่นที่ครูใช้</a></p>
+
 ## ก้าวที่ 3 — ค่อย ๆ เพิ่มความยาก (และอย่าเพิ่งรีบไปที่สวน)
 
 พอน้องวิ่งมาหาทุกครั้งที่ได้ยินคำเรียกในระยะใกล้ ค่อยเพิ่มระยะ แล้วค่อยเปลี่ยนสถานที่ทีละขั้น จากในบ้าน → ในรั้วบ้าน → พื้นที่เงียบ ๆ ที่ปลอดภัย
