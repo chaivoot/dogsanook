@@ -77,17 +77,17 @@ draft: false
 
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0 8px;">
   <div style="border:1px solid rgba(14,99,96,.18);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
-    <img src="https://www.build-a-bond.com/images/products/target-box-1.jpg" alt="Target Box แท่นเป้าหมายผิวยางกันลื่น สำหรับให้สุนัขวางขาหน้าและฝึกลงน้ำหนักขาหลัง" loading="lazy" decoding="async" width="1108" height="1477" style="width:100%;height:auto;display:block;margin:0;border-radius:0;" />
+    <a href="https://www.build-a-bond.com/products/target-box?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-target-box" tabindex="-1" aria-hidden="true" style="display:block;"><img src="https://www.build-a-bond.com/images/products/target-box-1.jpg" alt="Target Box แท่นเป้าหมายผิวยางกันลื่น สำหรับให้สุนัขวางขาหน้าและฝึกลงน้ำหนักขาหลัง" loading="lazy" decoding="async" width="1108" height="1477" style="width:100%;height:auto;display:block;margin:0;border-radius:0;" /></a>
     <div style="padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;">
-      <strong style="font-size:17px;color:#0E6360;">Target Box · สูง 6 / 10 ซม.</strong>
+      <strong style="font-size:17px;"><a href="https://www.build-a-bond.com/products/target-box?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-target-box" style="color:#0E6360;text-decoration:none;">Target Box · สูง 6 / 10 ซม.</a></strong>
       <span style="font-size:15px;line-height:1.7;margin:6px 0 12px;">แท่นเตี้ยสำหรับท่าวางขาหน้าแบบในรูปมอมแมม ให้น้องลงน้ำหนักขาหลัง แล้วค่อยต่อยอดเป็นเดินขาหลังหมุนรอบแท่น เริ่ม ฿1,390</span>
       <a href="https://www.build-a-bond.com/products/target-box?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-target-box" style="margin-top:auto;display:block;text-align:center;background:#178C88;color:#fff;font-weight:700;padding:10px 14px;border-radius:999px;text-decoration:none;">ดู Target Box →</a>
     </div>
   </div>
   <div style="border:1px solid rgba(14,99,96,.18);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
-    <img src="https://www.build-a-bond.com/images/products/narrow-target-1.jpg" alt="Narrow Target แท่นแคบสำหรับฝึกทรงตัวและการรับรู้ตำแหน่งขาของสุนัข" loading="lazy" decoding="async" width="1108" height="1477" style="width:100%;height:auto;display:block;margin:0;border-radius:0;" />
+    <a href="https://www.build-a-bond.com/products/narrow-target?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-narrow-target" tabindex="-1" aria-hidden="true" style="display:block;"><img src="https://www.build-a-bond.com/images/products/narrow-target-1.jpg" alt="Narrow Target แท่นแคบสำหรับฝึกทรงตัวและการรับรู้ตำแหน่งขาของสุนัข" loading="lazy" decoding="async" width="1108" height="1477" style="width:100%;height:auto;display:block;margin:0;border-radius:0;" /></a>
     <div style="padding:14px 16px 16px;display:flex;flex-direction:column;flex:1;">
-      <strong style="font-size:17px;color:#0E6360;">Narrow Target · ยาว 25–45 ซม.</strong>
+      <strong style="font-size:17px;"><a href="https://www.build-a-bond.com/products/narrow-target?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-narrow-target" style="color:#0E6360;text-decoration:none;">Narrow Target · ยาว 25–45 ซม.</a></strong>
       <span style="font-size:15px;line-height:1.7;margin:6px 0 12px;">แท่นแคบที่ทำให้น้องต้องคิดว่าจะวางเท้ายังไง ฝึกทรงตัวและการรับรู้ตำแหน่งขา ชิ้นแรกที่ราคาไม่สูง เริ่ม ฿390</span>
       <a href="https://www.build-a-bond.com/products/narrow-target?ref=DOGSANOOK" target="_blank" rel="sponsored noopener" data-partner-item="blog-narrow-target" style="margin-top:auto;display:block;text-align:center;background:#178C88;color:#fff;font-weight:700;padding:10px 14px;border-radius:999px;text-decoration:none;">ดู Narrow Target →</a>
     </div>
