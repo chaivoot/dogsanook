@@ -92,11 +92,14 @@ const groups = [
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
           {g.items.map((it) => (
             <article style="background:#fff;border:1px solid rgba(14,99,96,.14);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 24px -20px rgba(32,48,47,.6);">
-              <div style="aspect-ratio:4/3;background:#E3F1EF;">
+              {/* Image + name also link to the product (same ?ref URL). The image
+                  link is skipped by keyboard/screen readers (tabindex -1,
+                  aria-hidden) so assistive tech hears one link per name. */}
+              <a href={withRef(`/products/${it.slug}`)} target="_blank" rel="sponsored noopener" data-partner-item={it.slug} tabindex="-1" aria-hidden="true" style="display:block;aspect-ratio:4/3;background:#E3F1EF;">
                 <img src={`${SHOP}${it.img}`} alt={it.alt} loading="lazy" decoding="async" width="800" height="600" style="width:100%;height:100%;object-fit:cover;display:block;" />
-              </div>
+              </a>
               <div style="padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;">
-                <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;color:#0E6360;margin:0 0 2px;">{it.name}</h3>
+                <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;margin:0 0 2px;"><a href={withRef(`/products/${it.slug}`)} target="_blank" rel="sponsored noopener" data-partner-item={it.slug} style="color:#0E6360;text-decoration:none;">{it.name}</a></h3>
                 <p style="font-size:14px;color:#6b7775;margin:0 0 12px;">{it.th} · <strong style="color:#20302F;">{it.price}</strong></p>
                 <p style="font-size:15px;color:#20302F;line-height:1.75;margin:0 0 12px;"><strong>ครูใช้ทำอะไร:</strong> {it.use}</p>
                 {it.tip && <p style="font-size:14px;color:#6b5a2a;background:#FFF6DC;border-radius:10px;padding:10px 12px;line-height:1.7;margin:0 0 12px;">💡 {it.tip}</p>}
