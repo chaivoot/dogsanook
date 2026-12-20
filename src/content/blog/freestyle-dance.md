@@ -2,6 +2,7 @@
 title: "เต้นกับหมา (Dog Freestyle) มีท่าอะไรบ้าง เริ่มจากความไว้ใจ ไม่ใช่การบังคับ"
 description: "เต้นกับหมา หรือ Dog Freestyle Dance มีท่าอะไรบ้าง? เล่าจากประสบการณ์ฝึกมอมแมม ตั้งแต่ท่าพื้นฐานอย่าง spin, leg weave, bow ไปจนถึงท่ายาก และทำไมความไว้ใจจากการฝึกแบบ force-free ไม่ดุ ไม่บังคับ ถึงเป็นจุดเริ่มต้น พร้อมย้ำว่าความแข็งแรงของน้องต้องมาก่อนเสมอ ฝึกหมาเชิงบวก สไตล์เล่นไปฝึกไป"
 category: "เต้นกับหมา"
+group: "fitness"
 pubDate: 2026-08-25
 heroImage: "/uploads/dog-training-freestyle-dance-leg-weave.jpg"
 heroRatio: "1/1"
