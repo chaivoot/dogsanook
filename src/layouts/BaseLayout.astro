@@ -1,6 +1,6 @@
 ---
 /*
- * BaseLayout — <head> SEO, fonts, OG/Twitter, JSON-LD. Wraps every page.
+ * BaseLayout - <head> SEO, fonts, OG/Twitter, JSON-LD. Wraps every page.
  */
 import '../styles/tokens.css';
 import SeoSchema from '../components/SeoSchema.astro';
@@ -12,12 +12,12 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
-  /** Path only, e.g. "/blog" — resolved against site.domain for canonical/OG. */
+  /** Path only, e.g. "/blog" - resolved against site.domain for canonical/OG. */
   path?: string;
   includeBusinessSchema?: boolean;
-  /** Gated/unlisted pages (e.g. the LINE-only guide) — keep out of Google. */
+  /** Gated/unlisted pages (e.g. the LINE-only guide) - keep out of Google. */
   noindex?: boolean;
-  /** Page language — drives <html lang>, og:locale and hreflang. */
+  /** Page language - drives <html lang>, og:locale and hreflang. */
   lang?: Lang;
   /** When a page exists in both languages, pass BOTH clean paths to emit
    *  reciprocal hreflang tags (th + en + x-default=th). */
@@ -48,8 +48,8 @@ const altEn = alternates ? new URL(alternates.en, site.domain).href : null;
         (a scraped/proxied copy re-hosted on another domain), bounce the visitor
         back to the real canonical site. Runs first + does nothing on our own
         hosts, so it never touches dogsanook.com, *.vercel.app previews, local
-        dev, or real subdomains. A static ripper that strips JS won't run it —
-        the correct canonical tag + a DMCA stay the primary defence — but this
+        dev, or real subdomains. A static ripper that strips JS won't run it -
+        the correct canonical tag + a DMCA stay the primary defence - but this
         breaks live mirrors and reinforces who the original is.
         The domain is assembled at runtime (D) ON PURPOSE: the tq88 cloner does a
         raw find-replace of the literal domain string, which would turn this
@@ -88,7 +88,7 @@ const altEn = alternates ? new URL(alternates.en, site.domain).href : null;
         <link rel="alternate" hreflang="x-default" href={altTh} />
       </>
     )}
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} — บทความฝึกสุนัข และสุขภาพน้องหมา`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} - บทความฝึกสุนัข และสุขภาพน้องหมา`} href="/rss.xml" />
     <!-- Favicon = teal brand mark (หมาสนุก circle). .ico at root covers the
          default /favicon.ico request; sized PNGs for crisp tabs + iOS. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -122,7 +122,7 @@ const altEn = alternates ? new URL(alternates.en, site.domain).href : null;
 
     {includeBusinessSchema && <SeoSchema />}
 
-    {/* Google Analytics 4 — cookieless (client_storage:'none' → no _ga cookie,
+    {/* Google Analytics 4 - cookieless (client_storage:'none' → no _ga cookie,
         so the "no cookies" privacy policy stays true, no consent banner needed).
         Runs only on the live domain, not localhost or Vercel preview.
         Domain assembled at runtime so a cloner's find-replace can't retarget
@@ -155,7 +155,7 @@ const altEn = alternates ? new URL(alternates.en, site.domain).href : null;
         } else if (href.indexOf('tel:') === 0) {
           window.gtag('event', 'phone_call', { cta_location: location.pathname });
         } else if (href.indexOf('build-a-bond.com') > -1) {
-          // Affiliate click to Buildabond (/gear). Not a lead — keep it out of
+          // Affiliate click to Buildabond (/gear). Not a lead - keep it out of
           // Ads conversions; it's for seeing which products get interest.
           window.gtag('event', 'partner_click', {
             partner: 'buildabond',

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
-// Course curriculum page — imported from Claude Design "Course Outline.dc.html".
+// Course curriculum page - imported from Claude Design "Course Outline.dc.html".
 // IP note (CLAUDE.md §8): the 10 game names are the owner's own creations
 // (Smart Choices, Safe House, Oxy Spot, …), not Susan Garrett's protected
 // program names; Hand Target is a universal technique. All IP-safe.
@@ -17,23 +17,23 @@ const outcomes = [
 ];
 
 const games = [
-  { n: '01', name: 'Human Touch', body: 'น้องยอมให้จับตัว/จับปลอกคอโดยไม่หนี รู้สึกปลอดภัยเมื่อถูกสัมผัส — สำคัญมากในยามฉุกเฉินและตอนไปหาหมอ' },
+  { n: '01', name: 'Human Touch', body: 'น้องยอมให้จับตัว/จับปลอกคอโดยไม่หนี รู้สึกปลอดภัยเมื่อถูกสัมผัส - สำคัญมากในยามฉุกเฉินและตอนไปหาหมอ' },
   { n: '02', name: 'Smart Choices', body: 'น้องควบคุมตัวเองได้ ไม่คว้า ไม่แย่งของ แม้มีสิ่งที่อยากได้อยู่ตรงหน้า และเลือกที่จะไม่คว้าของอันตรายเอง' },
   { n: '03', name: 'Safe Spot', body: 'น้องมี “ที่ปลอดภัยที่พกไปได้ทุกที่” สงบลงได้เองแม้อยู่นอกบ้านหรือในที่แปลกใหม่' },
   { n: '04', name: 'Safe House', body: 'น้องรักกรง เข้าเองอย่างมีความสุข มีที่ปลอดภัยไว้ใช้ตอนเดินทาง ตอนฟ้าร้อง และตอนป่วย' },
   { n: '05', name: 'Recall เด็กดื้อ', body: 'น้องวิ่งกลับมาหาเมื่อเรียก อย่างมีความสุข (ไม่ใช่เพราะกลัว) ทำให้ปล่อยวิ่งเล่นได้อย่างสบายใจ' },
   { n: '06', name: 'Hand Target', body: 'น้องเอาจมูกมาแตะฝ่ามือเรา กลายเป็น “รีโมท” ที่เรียกความสนใจกลับและนำร่างกายน้องได้ ช่วยได้มากตอนดูแล/ตัดขน/หาหมอ' },
-  { n: '07', name: 'Oxy Spot', body: 'น้องเดินชิดข้างเราเอง ไม่ลากสาย ไม่พุ่งไปข้างหน้า — เป็นฐานของการเดินสายจูงหย่อนสบาย ๆ' },
-  { n: '08', name: 'Perch Work', body: 'น้องรู้จักควบคุมขาหลัง ร่างกายแข็งแรง ทรงตัวดี ข้อต่อสุขภาพดี — กายบริหารเพื่อให้น้องอยู่กับเรานาน ๆ' },
+  { n: '07', name: 'Oxy Spot', body: 'น้องเดินชิดข้างเราเอง ไม่ลากสาย ไม่พุ่งไปข้างหน้า - เป็นฐานของการเดินสายจูงหย่อนสบาย ๆ' },
+  { n: '08', name: 'Perch Work', body: 'น้องรู้จักควบคุมขาหลัง ร่างกายแข็งแรง ทรงตัวดี ข้อต่อสุขภาพดี - กายบริหารเพื่อให้น้องอยู่กับเรานาน ๆ' },
   { n: '09', name: 'Smiling Leash Walking', body: 'น้องเดินเที่ยว ดมกลิ่น สำรวจได้ โดยสายจูงยังหย่อนโค้งเป็นรูปยิ้ม ไม่ลากไม่ดึง เพราะน้องเลือกเองที่จะไม่ทำให้สายตึง ไม่ใช่เพราะถูกรั้ง' },
 ];
-const finale = { n: '10', name: 'หมาสนุก', body: 'น้องเล่นสนุกจนตื่นเต้นได้ แต่หยุด/นั่งได้ทันทีเมื่อได้สัญญาณ คืนของเต็มใจ และเห็นว่า “เล่นกับเจ้าของ = สนุกที่สุดในโลก” — รวมทุกทักษะเข้าด้วยกัน' };
+const finale = { n: '10', name: 'หมาสนุก', body: 'น้องเล่นสนุกจนตื่นเต้นได้ แต่หยุด/นั่งได้ทันทีเมื่อได้สัญญาณ คืนของเต็มใจ และเห็นว่า “เล่นกับเจ้าของ = สนุกที่สุดในโลก” - รวมทุกทักษะเข้าด้วยกัน' };
 // All 10 games (01–10) for the Complete package's in-page jump links.
 const allGames = [...games, finale];
 ---
 <BaseLayout
   title="คอร์สฝึกสุนัข 10 เกม เล่นไปฝึกไป | หมาสนุก"
-  description="outline คอร์สหลักหมาสนุก — ฝึกสุนัข 10 เกม เล่นไปฝึกไป ไม่ดุ ไม่บังคับ ให้น้องปลอดภัย ควบคุมตัวเองเป็น ผูกพันกับเจ้าของ และมีความสุข โดยครูฝึกสุนัขถึงบ้าน กรุงเทพฯ"
+  description="outline คอร์สหลักหมาสนุก - ฝึกสุนัข 10 เกม เล่นไปฝึกไป ไม่ดุ ไม่บังคับ ให้น้องปลอดภัย ควบคุมตัวเองเป็น ผูกพันกับเจ้าของ และมีความสุข โดยครูฝึกสุนัขถึงบ้าน กรุงเทพฯ"
   path="/course"
 >
   <Nav />
@@ -43,7 +43,7 @@ const allGames = [...games, finale];
     <div style="max-width:920px;margin:0 auto;text-align:center;">
       <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(244,193,60,.16);border:1px solid rgba(244,193,60,.4);color:#F4C13C;font-weight:600;font-size:14px;padding:7px 14px;border-radius:999px;margin-bottom:22px;">คอร์สหลักหมาสนุก</div>
       <h1 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(30px,5.5vw,54px);line-height:1.22;margin:0 0 20px;color:#FBF8F1;text-wrap:balance;">ฝึกสุนัข 10 เกม<span style="color:#F4C13C;">เล่นไปฝึกไป</span></h1>
-      <p style="font-size:clamp(16px,2vw,19px);line-height:1.8;color:rgba(251,248,241,.9);margin:0 auto 8px;max-width:52ch;">คอร์สหลักคือการฝึก 10 เกมที่ออกแบบให้ต่อเนื่องกันเป็นระบบ — เราไม่ได้สอนให้น้อง “กลัว” หรือคอย “สั่ง” แต่จัดสถานการณ์ให้น้องเลือกทำสิ่งที่ถูกด้วยตัวเอง จนกลายเป็นนิสัยติดตัว</p>
+      <p style="font-size:clamp(16px,2vw,19px);line-height:1.8;color:rgba(251,248,241,.9);margin:0 auto 8px;max-width:52ch;">คอร์สหลักคือการฝึก 10 เกมที่ออกแบบให้ต่อเนื่องกันเป็นระบบ - เราไม่ได้สอนให้น้อง “กลัว” หรือคอย “สั่ง” แต่จัดสถานการณ์ให้น้องเลือกทำสิ่งที่ถูกด้วยตัวเอง จนกลายเป็นนิสัยติดตัว</p>
     </div>
   </header>
 
@@ -51,7 +51,7 @@ const allGames = [...games, finale];
   <section id="packages" data-reveal style="background:#FBF8F1;padding:clamp(48px,7vw,88px) clamp(16px,4vw,48px);">
     <div style="max-width:880px;margin:0 auto;">
       <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(26px,4.5vw,44px);line-height:1.2;margin:0 0 12px;color:#2A2521;text-align:center;">แพ็กเกจคอร์สฝึกหมาสนุก</h2>
-      <p style="text-align:center;font-size:16px;color:#6b6157;margin:0 auto 40px;max-width:52ch;">แต่ละแพ็กเกจครูเลือกและปรับ “เกม” ให้ตรงกับน้องและบ้านของคุณ — ฝึกถึงบ้าน ครั้งละ 45-60 นาที เจ้าของได้ลงมือเล่นกับน้องเองทุกครั้ง</p>
+      <p style="text-align:center;font-size:16px;color:#6b6157;margin:0 auto 40px;max-width:52ch;">แต่ละแพ็กเกจครูเลือกและปรับ “เกม” ให้ตรงกับน้องและบ้านของคุณ - ฝึกถึงบ้าน ครั้งละ 45-60 นาที เจ้าของได้ลงมือเล่นกับน้องเองทุกครั้ง</p>
 
       <div style="display:flex;flex-direction:column;gap:16px;">
         <!-- Starter -->
@@ -72,7 +72,7 @@ const allGames = [...games, finale];
             <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;color:#2A2521;margin:0;">Complete · 6 ครั้ง</h3>
             <span style="background:#F4C13C;color:#20302F;font-weight:700;font-size:12px;padding:3px 12px;border-radius:999px;">⭐ คุ้มสุด</span>
           </div>
-          <p style="font-size:15px;color:#5a5249;line-height:1.75;margin:0 0 14px;">ครอบคลุมเกมหลักของหมาสนุก ครูเลือกและปรับเกมให้เหมาะกับน้องแต่ละตัว — ดูเกมทั้งหมดในคอร์สได้ด้านล่าง (กดชื่อเกมเพื่อดูรายละเอียด)</p>
+          <p style="font-size:15px;color:#5a5249;line-height:1.75;margin:0 0 14px;">ครอบคลุมเกมหลักของหมาสนุก ครูเลือกและปรับเกมให้เหมาะกับน้องแต่ละตัว - ดูเกมทั้งหมดในคอร์สได้ด้านล่าง (กดชื่อเกมเพื่อดูรายละเอียด)</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
             {allGames.map((g) => (
               <a href={`#game-${g.n}`} style="display:block;background:#F2E9D8;border:1px solid rgba(140,120,80,.18);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;color:#2A2521;text-decoration:none;"><span style="color:#DFA714;font-family:'Prompt',sans-serif;font-weight:700;">{g.n}</span> {g.name} →</a>
@@ -86,7 +86,7 @@ const allGames = [...games, finale];
             <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;color:#8A6A18;margin:0;">Premium</h3>
             <span style="background:#2A2521;color:#F4C13C;font-weight:700;font-size:12px;padding:3px 12px;border-radius:999px;">เร็ว ๆ นี้</span>
           </div>
-          <p style="font-size:15px;color:#6b6157;line-height:1.75;margin:0;">ยกระดับไปอีกขั้น — ไม่ใช่แค่เกม ยังมี Dog Fitness เบื้องต้น (ท่าบริหารพื้นฐาน) และฝึกดมกลิ่น ที่ช่วยผลาญพลังงานน้องและลดพฤติกรรมตื่นเต้น</p>
+          <p style="font-size:15px;color:#6b6157;line-height:1.75;margin:0;">ยกระดับไปอีกขั้น - ไม่ใช่แค่เกม ยังมี Dog Fitness เบื้องต้น (ท่าบริหารพื้นฐาน) และฝึกดมกลิ่น ที่ช่วยผลาญพลังงานน้องและลดพฤติกรรมตื่นเต้น</p>
         </div>
       </div>
     </div>
@@ -135,7 +135,7 @@ const allGames = [...games, finale];
           </div>
         </div>
       </div>
-      <p style="margin:36px auto 0;max-width:64ch;text-align:center;font-size:14px;color:#6b6157;font-style:italic;line-height:1.7;">แต่ละเกมมีวิธีฝึกและเทคนิคเฉพาะที่ครูจะพาทำทีละขั้นในคอร์ส — outline นี้บอกไว้แค่ว่าแต่ละเกม “น้องจะได้อะไร” ส่วนวิธีเล่นจริง ครูดูแลให้ครบทุกสเต็ป</p>
+      <p style="margin:36px auto 0;max-width:64ch;text-align:center;font-size:14px;color:#6b6157;font-style:italic;line-height:1.7;">แต่ละเกมมีวิธีฝึกและเทคนิคเฉพาะที่ครูจะพาทำทีละขั้นในคอร์ส - outline นี้บอกไว้แค่ว่าแต่ละเกม “น้องจะได้อะไร” ส่วนวิธีเล่นจริง ครูดูแลให้ครบทุกสเต็ป</p>
       {/* Card link to /gear (internal page; the affiliate links live there). */}
       <a href="/gear" style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;max-width:760px;margin:28px auto 0;background:#fff;border:1px solid rgba(14,99,96,.18);border-radius:20px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 10px 24px -20px rgba(42,37,33,.6);transition:transform .15s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
         <div style="display:flex;gap:8px;flex:1 1 260px;">
@@ -161,7 +161,7 @@ const allGames = [...games, finale];
     <div style="max-width:720px;margin:0 auto;">
       <img src="/uploads/logo-gold-mark.png" alt="โลโก้ หมาสนุก" width="120" height="120" style="width:120px;height:120px;margin:0 auto 20px;display:block;" />
       <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(26px,4.5vw,46px);line-height:1.25;margin:0 0 16px;color:#FBF8F1;text-wrap:balance;">พร้อมเริ่ม<span style="color:#F4C13C;">10 เกม</span>กับน้องหรือยัง?</h2>
-      <p style="font-size:16px;line-height:1.75;color:rgba(251,248,241,.85);margin:0 auto 28px;max-width:44ch;">วิธีฝึกจริง ครูดูแลให้ทุกสเต็ปในคอร์สฝึกถึงบ้าน — ทักมาเล่าเรื่องน้องได้เลย ปรึกษาฟรี</p>
+      <p style="font-size:16px;line-height:1.75;color:rgba(251,248,241,.85);margin:0 auto 28px;max-width:44ch;">วิธีฝึกจริง ครูดูแลให้ทุกสเต็ปในคอร์สฝึกถึงบ้าน - ทักมาเล่าเรื่องน้องได้เลย ปรึกษาฟรี</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
         <a href={site.lineUrl} target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:#F4C13C;color:#20302F;font-weight:700;font-size:18px;padding:16px 32px;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 #DFA714;transition:transform .15s,box-shadow .15s;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 4px 0 #DFA714'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 0 #DFA714'"><span style="font-size:20px;">💬</span> แอด LINE จองคอร์ส</a>
         <a href="/mommam" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:#FBF8F1;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;text-decoration:none;border:2px solid rgba(251,248,241,.5);transition:border-color .15s;" onmouseover="this.style.borderColor='#F4C13C'" onmouseout="this.style.borderColor='rgba(251,248,241,.5)'">ดูโปรไฟล์มอมแมม →</a>

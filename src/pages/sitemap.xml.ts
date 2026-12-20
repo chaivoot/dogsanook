@@ -24,7 +24,7 @@ export const GET: APIRoute = async () => {
     { loc: `${site.domain}/mommam`, priority: '0.6' },
     // Service hub pages (commercial-intent landing pages).
     { loc: `${site.domain}/puppy-training`, priority: '0.9' },
-    // Zone landing pages — config-driven so new zones appear automatically.
+    // Zone landing pages - config-driven so new zones appear automatically.
     // Each zone now exists in both languages, so emit th + en with reciprocal
     // hreflang alternates.
     ...Object.values(site.zonePages).flatMap((p) => {
@@ -38,7 +38,7 @@ export const GET: APIRoute = async () => {
         { loc: `${site.domain}/en${p}`, priority: '0.8', alternates: alt },
       ];
     }),
-    // /hand-target is intentionally excluded — it's a LINE-only gated guide (noindex).
+    // /hand-target is intentionally excluded - it's a LINE-only gated guide (noindex).
     { loc: `${site.domain}/blog`, priority: '0.8' },
     { loc: `${site.domain}/gear`, priority: '0.5' },
     { loc: `${site.domain}/terms`, priority: '0.3' },

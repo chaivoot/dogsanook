@@ -6,7 +6,7 @@ export type BlogPost = CollectionEntry<'blog'>;
 // ---------------------------------------------------------------------------
 // A post goes live on the PRODUCTION site only when it is not a draft AND its
 // pubDate has arrived. So to schedule a post for a future day, just set its
-// `pubDate` to that day and merge as usual — it stays hidden until then.
+// `pubDate` to that day and merge as usual - it stays hidden until then.
 //
 // On local dev and Vercel PREVIEW deploys we show future (scheduled) posts too,
 // so they can be reviewed before they go live. Vercel sets VERCEL_ENV to

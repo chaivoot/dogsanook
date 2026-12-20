@@ -1,6 +1,6 @@
 ---
 // Pricing section. Prices shown on-site only (never in Google Business
-// description — §9).
+// description - §9).
 // Both Thai and English now publish the same package pricing (Starter/Basic/
 // Complete + Premium coming soon), in THB. English brand name = "dogsanook".
 // The "see details" button links to /course (Thai-only), so it is shown on
@@ -11,7 +11,7 @@ interface Props { lang?: Lang }
 const { lang = 'th' } = Astro.props;
 const isEn = lang === 'en';
 
-// --- English (published pricing — mirrors Thai, THB) ---
+// --- English (published pricing - mirrors Thai, THB) ---
 const en = {
   head: 'Course packages',
   sub: 'In-home · 45–60 min per session · you’re hands-on playing the games with your dog every time',
@@ -27,29 +27,29 @@ const en = {
     {
       id: 'basic', eyebrow: 'Basic', sessions: '4 sessions',
       per: '2,250', total: '9,000',
-      desc: 'Learn dogsanook’s foundation games — a base so your dog thinks and chooses on their own',
+      desc: 'Learn dogsanook’s foundation games - a base so your dog thinks and chooses on their own',
       highlight: false, badge: '',
     },
     {
       id: 'complete', eyebrow: 'Complete', sessions: '6 sessions',
       per: '2,000', total: '12,000',
-      desc: 'Covers dogsanook’s core games — the trainer picks and adapts games to suit each dog',
+      desc: 'Covers dogsanook’s core games - the trainer picks and adapts games to suit each dog',
       highlight: true, badge: 'Best value',
     },
   ],
   premium: {
     eyebrow: 'Premium', badge: 'Coming soon', title: 'dogsanook Premium',
-    text: 'The next level up — more than just games',
+    text: 'The next level up - more than just games',
     features: [
       'Full continuous course',
       'Intro dog fitness (basic conditioning exercises)',
-      'Scent work — burns energy, eases over-excitement',
+      'Scent work - burns energy, eases over-excitement',
     ],
     btn: 'Add LINE for updates',
   },
   notes: [
-    'Single session ฿3,500 — great if you want to try the approach or have one specific question',
-    'Second dog in the same household — 50% off the course price',
+    'Single session ฿3,500 - great if you want to try the approach or have one specific question',
+    'Second dog in the same household - 50% off the course price',
     'Every course includes progress tracking through the app',
   ],
 };
@@ -82,11 +82,11 @@ const th = {
   ],
   premium: {
     eyebrow: 'Premium', badge: 'เร็ว ๆ นี้', title: 'หมาสนุกพรีเมียม',
-    text: 'ยกระดับไปอีกขั้น — ไม่ใช่แค่เกม',
+    text: 'ยกระดับไปอีกขั้น - ไม่ใช่แค่เกม',
     features: [
       'คอร์สเต็มต่อเนื่อง',
       'Dog Fitness เบื้องต้น (ท่าบริหารพื้นฐาน)',
-      'ฝึกดมกลิ่น — ผลาญพลังงาน ลดพฤติกรรมตื่นเต้น',
+      'ฝึกดมกลิ่น - ผลาญพลังงาน ลดพฤติกรรมตื่นเต้น',
     ],
     btn: 'แอดไลน์รอรับข่าว',
   },

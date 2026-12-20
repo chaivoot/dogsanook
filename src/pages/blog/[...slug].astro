@@ -25,7 +25,7 @@ const heroRatio = post.data.heroRatio ?? '16/9';
 const heroMaxWidth =
   heroRatio === '16/9' ? '100%' : heroRatio === '4/3' ? '640px' : '460px';
 
-// BlogPosting structured data — helps Google treat each post as an article
+// BlogPosting structured data - helps Google treat each post as an article
 // (eligible for date/image in results). publisher/logo match the LocalBusiness.
 const postSchema = {
   '@context': 'https://schema.org',
@@ -42,7 +42,7 @@ const postSchema = {
   author: {
     '@type': 'Person',
     '@id': `${site.domain}/dog-trainer#person`,
-    name: `ครู${site.teacher} — ${site.name}`,
+    name: `ครู${site.teacher} - ${site.name}`,
     url: `${site.domain}/dog-trainer`,
   },
   publisher: {
@@ -55,7 +55,7 @@ const postSchema = {
   },
 };
 
-// Breadcrumb structured data (หน้าแรก › บทความ › โพสต์) — eligible for the
+// Breadcrumb structured data (หน้าแรก › บทความ › โพสต์) - eligible for the
 // breadcrumb trail in Google results instead of a bare URL.
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -72,7 +72,7 @@ const breadcrumbSchema = {
   ],
 };
 
-// VideoObject — only when the post has a hero video (needs a thumbnail, i.e.
+// VideoObject - only when the post has a hero video (needs a thumbnail, i.e.
 // heroImage as poster). Makes the post eligible for a video result in Google.
 const videoSchema = post.data.heroVideo
   ? {
