@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { blogGroupKeys } from './config/blog-groups';
 
 // Blog = portable Markdown (CLAUDE.md §2). Content survives a framework move.
 const blog = defineCollection({
@@ -8,6 +9,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     category: z.string(),
+    group: z.enum(blogGroupKeys), // big topic for the /blog filter chips - see src/config/blog-groups.ts
     pubDate: z.coerce.date(),
     heroImage: z.string().optional(),
     heroVideo: z.string().optional(), // mp4 path - if set, the hero is a muted autoplay-loop <video> instead of an image

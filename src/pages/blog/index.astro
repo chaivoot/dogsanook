@@ -4,8 +4,21 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import ImageSlot from '../../components/ImageSlot.astro';
 import { getLivePosts } from '../../lib/posts';
+import { blogGroups } from '../../config/blog-groups';
 
 const posts = await getLivePosts();
+
+// Filter chips: one per big topic group, with post counts. Every card stays in
+// the HTML (crawlable, works without JS); the script below only hides cards.
+const chips = [
+  { key: 'all', label: 'ทั้งหมด', count: posts.length },
+  ...blogGroups.map((g) => ({
+    key: g.key,
+    label: g.label,
+    count: posts.filter((p) => p.data.group === g.key).length,
+  })),
+].filter((c) => c.count > 0);
+const PAGE = 12;
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -21,9 +34,16 @@ const fmt = (d: Date) =>
       <div style="font-weight:700;font-size:13px;letter-spacing:.08em;color:#DFA714;margin-bottom:8px;">ความรู้ฝึกหมา + ดูแลสุขภาพน้อง</div>
       <h1 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.2;margin:0;color:#2A2521;">บทความฝึกสุนัข และสุขภาพน้องหมา</h1>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;">
+    <div id="blog-chips" role="group" aria-label="เลือกหมวดบทความ" style="display:flex;flex-wrap:wrap;gap:10px;margin:-20px 0 32px;">
+      {chips.map((c, i) => (
+        <button type="button" class="blog-chip" data-group={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {c.label} <span class="blog-chip-n">{c.count}</span>
+        </button>
+      ))}
+    </div>
+    <div id="blog-grid" data-page={PAGE} style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;">
       {posts.map((post) => (
-        <a href={`/blog/${post.id}`} style="text-decoration:none;color:inherit;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(140,120,80,.16);border-radius:20px;overflow:hidden;box-shadow:0 10px 24px -18px rgba(42,37,33,.6);transition:transform .18s,box-shadow .18s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 36px -20px rgba(42,37,33,.55)'" onmouseout="this.style.transform='';this.style.boxShadow='0 10px 24px -18px rgba(42,37,33,.6)'">
+        <a href={`/blog/${post.id}`} data-group={post.data.group} style="text-decoration:none;color:inherit;display:flex;flex-direction:column;background:#fff;border:1px solid rgba(140,120,80,.16);border-radius:20px;overflow:hidden;box-shadow:0 10px 24px -18px rgba(42,37,33,.6);transition:transform .18s,box-shadow .18s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 36px -20px rgba(42,37,33,.55)'" onmouseout="this.style.transform='';this.style.boxShadow='0 10px 24px -18px rgba(42,37,33,.6)'">
           <div style="aspect-ratio:1/1;">
             <ImageSlot src={post.data.heroImage} alt={post.data.heroAlt ?? post.data.title} placeholder="ภาพประกอบบทความ" />
           </div>
@@ -36,6 +56,86 @@ const fmt = (d: Date) =>
         </a>
       ))}
     </div>
+    <div style="text-align:center;margin-top:36px;">
+      <button type="button" id="blog-more" class="blog-more is-hidden">ดูบทความเพิ่ม</button>
+    </div>
   </main>
   <Footer />
 </BaseLayout>
+
+<style is:global>
+  .blog-chip {
+    font-family: 'Anuphan', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1.5px solid #178C88;
+    background: #fff;
+    color: #0E6360;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .blog-chip:hover { background: #E3F1EF; }
+  .blog-chip[aria-pressed='true'] { background: #0E6360; border-color: #0E6360; color: #fff; }
+  .blog-chip-n { font-size: 12.5px; opacity: .7; margin-left: 2px; }
+  .blog-chip:focus-visible, .blog-more:focus-visible { outline: 3px solid #F4C13C; outline-offset: 2px; }
+  .blog-more {
+    font-family: 'Anuphan', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 999px;
+    border: none;
+    background: #F4C13C;
+    color: #20302F;
+    cursor: pointer;
+  }
+  .blog-more:hover { background: #DFA714; }
+  .is-hidden { display: none !important; }
+</style>
+
+<script>
+  // Client-side filter + "show more". Without JS every post is visible.
+  const grid = document.getElementById('blog-grid');
+  const more = document.getElementById('blog-more');
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.blog-chip'));
+  if (grid && more && chips.length) {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('a[data-group]'));
+    const PAGE = Number(grid.dataset.page) || 12;
+    const keys = chips.map((c) => c.dataset.group);
+    let group = new URLSearchParams(location.search).get('group') || 'all';
+    if (!keys.includes(group)) group = 'all';
+    let limit = PAGE;
+
+    const render = () => {
+      const match = cards.filter((c) => group === 'all' || c.dataset.group === group);
+      cards.forEach((c) => c.classList.add('is-hidden'));
+      match.slice(0, limit).forEach((c) => c.classList.remove('is-hidden'));
+      const left = match.length - limit;
+      more.classList.toggle('is-hidden', left <= 0);
+      more.textContent = `ดูบทความเพิ่ม (อีก ${left})`;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.group === group)));
+    };
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        group = chip.dataset.group || 'all';
+        limit = PAGE;
+        const url = new URL(location.href);
+        if (group === 'all') url.searchParams.delete('group');
+        else url.searchParams.set('group', group);
+        history.replaceState(null, '', url);
+        render();
+      })
+    );
+    more.addEventListener('click', () => {
+      const first = limit;
+      limit += PAGE;
+      render();
+      const next = cards.filter((c) => !c.classList.contains('is-hidden'))[first];
+      next?.focus({ preventScroll: true }); // keyboard users land on the first new card
+    });
+    render();
+  }
+</script>

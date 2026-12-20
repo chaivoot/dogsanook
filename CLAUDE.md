@@ -24,6 +24,7 @@
   - โครงเป็น **component แยกส่วนชัด**: `Nav`, `Hero`, `ProblemSection`, `MethodSection`, `AboutSection`, `ServicesCards`, `StepsSection`, `PricingSection`, `LeadMagnet`, `ProofSection`, `SocialSection`, `FAQSection`, `FinalCTA`, `Footer`
   - **design tokens แยกเป็นตัวแปร** (สี/ฟอนต์/ระยะ) ใช้ซ้ำได้กับ games.dogsanook.com
   - **blog = Astro Content Collection (Markdown)** - เนื้อหา portable
+  - **หน้า /blog แบ่ง 6 หมวดใหญ่ + ชิปกรอง (ธ.ค. 2026):** ทุกบทความ**ต้องมี** `group:` ใน frontmatter (schema บังคับ ไม่มี = build ล้ม) ค่า: `puppy` ลูกหมา & พื้นฐาน · `training` ฝึก & แก้พฤติกรรม · `method` แนวคิดเล่นไปฝึกไป · `life` เข้าใจหมา & ใช้ชีวิตด้วยกัน · `fitness` ฟิตเนส & ดูแลร่างกาย · `health` สุขภาพ (แก้ชื่อหมวดที่ `src/config/blog-groups.ts`) · `category:` เดิมยังอยู่ เป็นป้ายเล็กบนการ์ด · โชว์ทีละ 12 + ปุ่ม "ดูบทความเพิ่ม" · ลิงก์ตรงหมวดได้ด้วย `/blog?group=fitness`
 - **URL structure (เผื่อ SEO ต่อยอด):** `/`, `/blog`, `/blog/[slug]`, เผื่อ `/courses` (ลิงก์ออกไป games.dogsanook.com ภายหลัง)
 - **i18n (ออปชัน):** เผื่อเวอร์ชันอังกฤษวันหลังได้ (Astro รองรับ)
 - **WordPress = ห้ามใช้** (เจ้าของมีปัญหาปลั๊กอินหนัก/อืด มาแล้ว)

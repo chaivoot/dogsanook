@@ -2,6 +2,7 @@
 title: "ฝึกสุนัขด้วย Vito Game: ขนมชิ้นเดียวกัน ให้คนละจังหวะ ได้หมาคนละแบบ"
 description: "Vito Game คือเกมฝึกสุนัขให้ใจเย็นและคิดเอง ความต่างอยู่ที่จังหวะที่ขนมออกจากมือ ให้ก่อน = คำใบ้ ให้หลัง = รางวัล บทความนี้อธิบายพร้อมคลิป ฝึกหมาเชิงบวก ไม่ดุ ไม่บังคับ"
 category: "Vito Game"
+group: "method"
 pubDate: 2026-07-23
 heroVideo: "/uploads/dogsanook-vito-game-dog-training-bangkok.mp4"
 heroImage: "/uploads/dogsanook-vito-game-poster.jpg"

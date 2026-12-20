@@ -2,6 +2,7 @@
 title: "ร้านบอก pet friendly แต่หมาเข้าไม่ได้จริง เราเลยช่วยกันทำ SawasdeeDog.com directory เพื่อพ่อแม่หมา"
 description: "เคยไหม ร้านอาหารบอก pet friendly แต่พาหมาเข้าห้องแอร์ไม่ได้ ต้องนั่งตากแดด หรือที่พักที่รีวิวว่าหมาเข้าได้ แต่พอจองจริงต้องน้ำหนักไม่เกิน 4 กิโล นี่คือที่มาที่เรากับกลุ่มครูฝึกสาย force-free ช่วยกันทำ SawasdeeDog.com ไดเรกทอรีรวมร้าน ที่พัก และบริการที่หมาเข้าได้จริง เพื่อเจ้าของหมาทุกคน"
 category: "พาหมาเที่ยว"
+group: "life"
 pubDate: 2026-10-02
 heroImage: "/uploads/sawasdeedog-pet-friendly-directory.jpg"
 heroRatio: "1/1"

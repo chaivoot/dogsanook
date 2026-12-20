@@ -2,6 +2,7 @@
 title: "ฝึกหมาง่ายๆ แค่ให้ดมหาขนมในพรม (พรมดมกลิ่น) ช่วยลดเครียด + ใช้สมอง"
 description: "ฝึกหมาง่ายๆ แค่ให้ดมหาขนมในพรมดมกลิ่น (snuffle mat) กิจกรรมดมกลิ่นช่วยให้สุนัขสงบ ลดความเครียด ได้ใช้สมอง และมองโลกในแง่ดีขึ้น มีงานวิจัยรองรับ ฝึกหมาเชิงบวกสไตล์เล่นไปฝึกไป ไม่ดุ ไม่บังคับ"
 category: "พรมดมกลิ่น"
+group: "life"
 pubDate: 2026-07-26
 heroVideo: "/uploads/dogsanook-snuffle-mat-dog-training.mp4"
 heroImage: "/uploads/dog-training-snuffle-mat.jpg"
