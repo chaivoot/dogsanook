@@ -1,6 +1,6 @@
 ---
 /*
- * ImageSlot — production replacement for the mockup's <image-slot>.
+ * ImageSlot - production replacement for the mockup's <image-slot>.
  * Renders a real <img> when `src` is provided, otherwise a styled,
  * captioned placeholder (so unfilled media slots read clearly and keep
  * their aspect box). Every slot carries alt/caption text for SEO (§6).
@@ -10,7 +10,7 @@ interface Props {
   alt: string;
   placeholder?: string;
   loading?: 'lazy' | 'eager';
-  ratio?: string; // e.g. "4/5", "9/16" — sets the box when the parent doesn't
+  ratio?: string; // e.g. "4/5", "9/16" - sets the box when the parent doesn't
   class?: string;
 }
 const {

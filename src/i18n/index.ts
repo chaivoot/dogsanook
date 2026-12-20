@@ -1,5 +1,5 @@
 /*
- * i18n core — Thai (default, at "/") + English (at "/en/").
+ * i18n core - Thai (default, at "/") + English (at "/en/").
  * ------------------------------------------------------------------
  * Thai is the source of truth and never moves URL. English pages are
  * authored under src/pages/en/. Components take a `lang` prop (default

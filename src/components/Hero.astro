@@ -17,24 +17,24 @@ const copy = {
   th: {
     badge: 'ครูฝึกสุนัขถึงบ้าน กรุงเทพฯ',
     h1: 'จากหมาตัวป่วน<br />สู่<span style="color:#F4C13C;">เด็กเรียบร้อย</span>ที่น่ารักกว่าเดิม',
-    videoAria: 'คลิป recall — มอมแมม (เชลตี้) วิ่งเข้าหา สไตล์เล่นไปฝึกไป ไม่ดุ ไม่บังคับ',
+    videoAria: 'คลิป recall - มอมแมม (เชลตี้) วิ่งเข้าหา สไตล์เล่นไปฝึกไป ไม่ดุ ไม่บังคับ',
     sub: 'ฝึกหมาถึงบ้านด้วยการเล่น ให้น้องได้เลือกเอง',
-    zone: '📍 บริการถึงบ้าน — กรุงเทพกรีฑา · รามคำแหง · พระราม 9 · ลาดกระบัง · บางพลี · สุวรรณภูมิ',
+    zone: '📍 บริการถึงบ้าน - กรุงเทพกรีฑา · รามคำแหง · พระราม 9 · ลาดกระบัง · บางพลี · สุวรรณภูมิ',
     line: 'แอด LINE ปรึกษาฟรี',
     call: 'โทรหาเรา',
   },
   en: {
     badge: 'In-home dog trainer · Bangkok',
     h1: '<span style="color:#F4C13C;">Game-Based</span><br />Dog Training',
-    videoAria: 'Recall clip — Mommam (a Sheltie) running back, games-based and force-free',
-    sub: 'We train the way dogs actually learn — through play, letting your dog choose. No force, no fear.',
-    zone: '📍 In-home service — Krungthep Kreetha · Ramkhamhaeng · Rama 9 · Lat Krabang · Bang Phli · Suvarnabhumi',
-    line: 'Add LINE — free consult',
+    videoAria: 'Recall clip - Mommam (a Sheltie) running back, games-based and force-free',
+    sub: 'We train the way dogs actually learn - through play, letting your dog choose. No force, no fear.',
+    zone: '📍 In-home service - Krungthep Kreetha · Ramkhamhaeng · Rama 9 · Lat Krabang · Bang Phli · Suvarnabhumi',
+    line: 'Add LINE - free consult',
     call: 'Call us',
   },
 }[lang];
 ---
-<!-- H1 (single) — leads with game-based, not recall (CLAUDE.md §3/§9) -->
+<!-- H1 (single) - leads with game-based, not recall (CLAUDE.md §3/§9) -->
 <header id="top" class="hero">
   <div class="hero-grid">
     <div class="hero-head">
@@ -156,7 +156,7 @@ const copy = {
     transition: transform 0.15s, box-shadow 0.15s;
   }
 
-  /* Desktop: text column (H1 + body) left, clip right — clip spans both rows */
+  /* Desktop: text column (H1 + body) left, clip right - clip spans both rows */
   @media (min-width: 820px) {
     .hero-grid {
       grid-template-columns: 1fr 1fr;
@@ -180,7 +180,7 @@ const copy = {
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (v && !reduce) {
     v.play().catch(() => {
-      /* autoplay blocked — poster stays, no error */
+      /* autoplay blocked - poster stays, no error */
     });
   }
 </script>

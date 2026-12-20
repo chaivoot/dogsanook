@@ -5,7 +5,7 @@ import { zoneLabel, type Lang } from '../i18n';
 // (phase 1) shows romanized zone names as plain text (zone pages not translated
 // yet). Legal pages (terms/privacy) are Thai-only for now and shared.
 // The "Developed by chaivoot" text shows on every page; `credit` makes the
-// chaivoot name a link to chaivoot.com, and is passed only by the homepage —
+// chaivoot name a link to chaivoot.com, and is passed only by the homepage -
 // so the outbound link appears on the front page only, plain text elsewhere.
 interface Props { lang?: Lang; credit?: boolean }
 const { lang = 'th', credit = false } = Astro.props;

@@ -1,10 +1,10 @@
 ---
 // Cross-zone block for zone landing pages. Lists the OTHER focus zones that
 // have a page (from site.zonePages) so a visitor who landed on the "wrong"
-// zone — but is still inside a zone we cover — finds their page instead of
+// zone - but is still inside a zone we cover - finds their page instead of
 // bouncing. A soft LINE catch-all line follows for anyone whose area isn't
 // listed (we serve Bangkok-wide + nearby on request, but don't advertise that
-// here — see CLAUDE.md §7). Config-driven: add a slug to site.zonePages and it
+// here - see CLAUDE.md §7). Config-driven: add a slug to site.zonePages and it
 // appears on every zone page automatically. Bilingual: English links point to
 // the /en/ zone pages with romanized names.
 import { site } from '../config/site';
@@ -36,7 +36,7 @@ const copy = {
   },
   en: {
     h2: 'We cover other areas too',
-    intro: 'In-home training across many neighbourhoods in east / south-east Bangkok — find your area below.',
+    intro: 'In-home training across many neighbourhoods in east / south-east Bangkok - find your area below.',
     cardPre: 'In-home dog training in ',
     catchPre: 'Your area not listed? ',
     catchLink: 'Message us on LINE',

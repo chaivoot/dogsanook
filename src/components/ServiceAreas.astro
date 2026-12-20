@@ -1,7 +1,7 @@
 ---
 import { site } from '../config/site';
 import { zoneLabel, provinceEn, zonesNearbyEn, type Lang } from '../i18n';
-// "พื้นที่บริการ" — links to zone landing pages (internal links for SEO) and
+// "พื้นที่บริการ" - links to zone landing pages (internal links for SEO) and
 // shows the full coverage. Thai: zones with a page in site.zonePages render as
 // a link. English (phase 1): zone pages aren't translated yet, so render plain
 // chips (no link) with romanized names until the /en zone pages ship.
@@ -21,14 +21,14 @@ const copy = {
     sub: 'ครูเดินทางไปสอนถึงบ้านในโซนเหล่านี้ กดเข้าดูรายละเอียดของแต่ละโซนได้',
     cta: 'ดูบริการในโซนนี้ →',
     nearbyPre: 'และพื้นที่ใกล้เคียง: ',
-    nearbyPost: ' — ไม่แน่ใจว่าบ้านอยู่ในพื้นที่ไหม ทักมาถามได้เลย',
+    nearbyPost: ' - ไม่แน่ใจว่าบ้านอยู่ในพื้นที่ไหม ทักมาถามได้เลย',
   },
   en: {
     h2: 'Service areas · in-home dog training, Bangkok–Samut Prakan',
     sub: 'We come to your home across these areas.',
     cta: '',
     nearbyPre: 'Plus nearby areas: ',
-    nearbyPost: ' — not sure if you’re in range? Just message us.',
+    nearbyPost: ' - not sure if you’re in range? Just message us.',
   },
 }[lang];
 ---

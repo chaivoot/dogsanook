@@ -15,7 +15,7 @@ import { getLivePosts } from '../lib/posts';
 
 const personId = `${site.domain}/dog-trainer#person`;
 
-// Latest posts by this author — an in-page "author archive" that also feeds
+// Latest posts by this author - an in-page "author archive" that also feeds
 // internal links (SEO) and shows the trainer is actively writing.
 const latest = (await getLivePosts()).slice(0, 3);
 const fmt = (d: Date) =>
@@ -52,7 +52,7 @@ const person = {
 };
 ---
 <BaseLayout
-  title={`เกี่ยวกับครู${site.teacher} — ครูฝึกสุนัขถึงบ้าน กรุงเทพฯ | ${site.name}`}
+  title={`เกี่ยวกับครู${site.teacher} - ครูฝึกสุนัขถึงบ้าน กรุงเทพฯ | ${site.name}`}
   description={`รู้จักครู${site.teacher} ครูฝึกสุนัขถึงบ้าน กรุงเทพฯ สไตล์เล่นไปฝึกไป ไม่ดุ ไม่บังคับ พร้อมคุณวุฒิด้านโภชนาการสัตว์เลี้ยง (NAVC) พฤติกรรมสุนัข (มหิดล) และการฝึกเชิงบวกจากคอร์สของ Susan Garrett`}
   path="/dog-trainer"
   ogImage={seo.ogImage}
