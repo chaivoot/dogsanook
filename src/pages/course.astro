@@ -136,7 +136,23 @@ const allGames = [...games, finale];
         </div>
       </div>
       <p style="margin:36px auto 0;max-width:64ch;text-align:center;font-size:14px;color:#6b6157;font-style:italic;line-height:1.7;">แต่ละเกมมีวิธีฝึกและเทคนิคเฉพาะที่ครูจะพาทำทีละขั้นในคอร์ส — outline นี้บอกไว้แค่ว่าแต่ละเกม “น้องจะได้อะไร” ส่วนวิธีเล่นจริง ครูดูแลให้ครบทุกสเต็ป</p>
-      <p style="margin:14px auto 0;max-width:64ch;text-align:center;font-size:14.5px;color:#6b6157;line-height:1.7;">ไม่ต้องมีอุปกรณ์ก็เรียนได้ ครูใช้ของในบ้านแทนได้เกือบทุกเกม · อยากรู้ว่าครูใช้อะไร ดู<a href="/gear" style="color:#0E6360;font-weight:600;">อุปกรณ์ที่ครูใช้จริง</a> เช่น แท่นกายบริหาร (Perch Work) และของเล่นดึง</p>
+      {/* Card link to /gear (internal page; the affiliate links live there). */}
+      <a href="/gear" style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;max-width:760px;margin:28px auto 0;background:#fff;border:1px solid rgba(14,99,96,.18);border-radius:20px;padding:16px;text-decoration:none;color:inherit;box-shadow:0 10px 24px -20px rgba(42,37,33,.6);transition:transform .15s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+        <div style="display:flex;gap:8px;flex:1 1 260px;">
+          {[
+            ['/images/products/place-board-1.jpg', 'Place Board แผ่นกระดานที่ประจำของน้อง'],
+            ['/images/products/target-box-1.jpg', 'Target Box แท่นกายบริหารสุนัข'],
+            ['/images/flirt-pole.jpg', 'Flirt Pole ไม้ล่อเหยื่อ ของเล่นสำหรับสุนัข'],
+          ].map(([src, alt]) => (
+            <img src={`https://www.build-a-bond.com${src}`} alt={alt} loading="lazy" decoding="async" width="160" height="160" style="flex:1;min-width:0;aspect-ratio:1/1;width:100%;height:auto;object-fit:cover;border-radius:12px;display:block;background:#E3F1EF;" />
+          ))}
+        </div>
+        <div style="flex:1 1 260px;text-align:left;">
+          <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;color:#0E6360;margin:0 0 6px;">อุปกรณ์ที่ครูใช้จริง</div>
+          <p style="font-size:14.5px;color:#5a5249;line-height:1.7;margin:0 0 12px;">แท่นกายบริหาร (Perch Work) ที่ประจำของน้อง และของเล่นดึงที่ใช้เป็นรางวัล · ไม่ต้องมีก็เรียนได้ ครูใช้ของในบ้านแทนได้เกือบทุกเกม</p>
+          <span style="display:inline-block;background:#178C88;color:#fff;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;">ดูอุปกรณ์ที่ครูใช้ →</span>
+        </div>
+      </a>
     </div>
   </section>
 
