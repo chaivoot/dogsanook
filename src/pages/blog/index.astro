@@ -31,7 +31,7 @@ const fmt = (d: Date) =>
   <Nav />
   <main style="max-width:1120px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(16px,4vw,48px);">
     <div style="margin-bottom:44px;">
-      <div style="font-weight:700;font-size:13px;letter-spacing:.08em;color:#DFA714;margin-bottom:8px;">ความรู้ฝึกหมา + ดูแลสุขภาพน้อง</div>
+      <div style="font-weight:700;font-size:calc(13px * var(--fs, 1));letter-spacing:.08em;color:#DFA714;margin-bottom:8px;">ความรู้ฝึกหมา + ดูแลสุขภาพน้อง</div>
       <h1 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.2;margin:0;color:#2A2521;">บทความฝึกสุนัข และสุขภาพน้องหมา</h1>
     </div>
     <div id="blog-chips" role="group" aria-label="เลือกหมวดบทความ" style="display:flex;flex-wrap:wrap;gap:10px;margin:-20px 0 32px;">
@@ -48,10 +48,9 @@ const fmt = (d: Date) =>
             <ImageSlot src={post.data.heroImage} alt={post.data.heroAlt ?? post.data.title} placeholder="ภาพประกอบบทความ" />
           </div>
           <div style="padding:20px 22px;">
-            <div style="font-size:12px;font-weight:700;color:#DFA714;letter-spacing:.05em;margin-bottom:8px;">{post.data.category}</div>
-            <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:18px;color:#2A2521;margin:0 0 8px;line-height:1.4;">{post.data.title}</h2>
-            <p style="font-size:14px;color:#7c7266;line-height:1.65;margin:0 0 10px;">{post.data.description}</p>
-            <div style="font-size:12.5px;color:#b0a595;">{fmt(post.data.pubDate)}</div>
+            <div style="font-size:calc(12px * var(--fs, 1));font-weight:700;color:#DFA714;letter-spacing:.05em;margin-bottom:8px;">{post.data.category}</div>
+            <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:calc(21px * var(--fs, 1));color:#2A2521;margin:0 0 12px;line-height:1.4;">{post.data.title}</h2>
+            <div style="font-size:calc(12.5px * var(--fs, 1));color:#b0a595;">{fmt(post.data.pubDate)}</div>
           </div>
         </a>
       ))}
@@ -66,7 +65,7 @@ const fmt = (d: Date) =>
 <style is:global>
   .blog-chip {
     font-family: 'Anuphan', sans-serif;
-    font-size: 15px;
+    font-size: calc(15px * var(--fs, 1));
     font-weight: 600;
     padding: 9px 16px;
     border-radius: 999px;
@@ -78,11 +77,11 @@ const fmt = (d: Date) =>
   }
   .blog-chip:hover { background: #E3F1EF; }
   .blog-chip[aria-pressed='true'] { background: #0E6360; border-color: #0E6360; color: #fff; }
-  .blog-chip-n { font-size: 12.5px; opacity: .7; margin-left: 2px; }
+  .blog-chip-n { font-size: calc(12.5px * var(--fs, 1)); opacity: .7; margin-left: 2px; }
   .blog-chip:focus-visible, .blog-more:focus-visible { outline: 3px solid #F4C13C; outline-offset: 2px; }
   .blog-more {
     font-family: 'Anuphan', sans-serif;
-    font-size: 16px;
+    font-size: calc(16px * var(--fs, 1));
     font-weight: 700;
     padding: 13px 28px;
     border-radius: 999px;

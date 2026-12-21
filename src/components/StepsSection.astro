@@ -30,8 +30,8 @@ const steps = copy.steps;
         <div style="text-align:center;padding:0 10px;">
           <div style="font-family:'Prompt',sans-serif;font-weight:700;font-size:52px;color:#F4C13C;line-height:1;">{s.n}</div>
           <div style="width:44px;height:3px;background:#8A6A18;margin:12px auto 18px;border-radius:2px;"></div>
-          <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:20px;color:#2A2521;margin:0 0 8px;">{s.title}</h3>
-          <p style="font-size:15px;color:#7c7266;line-height:1.7;margin:0;">{s.body}</p>
+          <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:calc(20px * var(--fs, 1));color:#2A2521;margin:0 0 8px;">{s.title}</h3>
+          <p style="font-size:calc(15px * var(--fs, 1));color:#7c7266;line-height:1.7;margin:0;">{s.body}</p>
         </div>
       ))}
     </div>

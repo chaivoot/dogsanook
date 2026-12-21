@@ -36,14 +36,14 @@ const copy = {
     </div>
     <div style="flex:1 1 380px;min-width:300px;">
       <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(27px,5vw,46px);line-height:1.2;margin:0 0 20px;color:#2A2521;">{copy.h2}</h2>
-      <p style="font-size:17px;line-height:1.85;color:#4a423a;margin:0 0 18px;" set:html={copy.intro}></p>
+      <p style="font-size:calc(17px * var(--fs, 1));line-height:1.85;color:#4a423a;margin:0 0 18px;" set:html={copy.intro}></p>
       <div style="background:#F2E9D8;border-left:4px solid #8A6A18;border-radius:0 16px 16px 0;padding:20px 24px;">
-        <p style="font-size:16px;line-height:1.85;color:#20302F;margin:0;" set:html={copy.box}></p>
+        <p style="font-size:calc(16px * var(--fs, 1));line-height:1.85;color:#20302F;margin:0;" set:html={copy.box}></p>
       </div>
       {copy.links.length > 0 && (
         <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 22px;">
           {copy.links.map((l) => (
-            <a href={l.href} style="color:#8A6A18;font-weight:600;font-size:15px;text-decoration:none;">{l.label}</a>
+            <a href={l.href} style="color:#8A6A18;font-weight:600;font-size:calc(15px * var(--fs, 1));text-decoration:none;">{l.label}</a>
           ))}
         </div>
       )}

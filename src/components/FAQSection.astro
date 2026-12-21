@@ -69,11 +69,11 @@ const faqSchema = {
     <div style="display:flex;flex-direction:column;gap:12px;">
       {faqs.map((f) => (
         <details style="background:#fff;border:1px solid rgba(140,120,80,.16);border-radius:16px;padding:2px 22px;">
-          <summary style="cursor:pointer;list-style:none;font-weight:600;font-size:16.5px;color:#2A2521;padding:18px 0;display:flex;justify-content:space-between;gap:12px;">{f.q}<span style="color:#F4C13C;">+</span></summary>
-          <p style="font-size:15px;color:#6b6157;line-height:1.75;margin:0 0 14px;">{f.a}</p>
+          <summary style="cursor:pointer;list-style:none;font-weight:600;font-size:calc(16.5px * var(--fs, 1));color:#2A2521;padding:18px 0;display:flex;justify-content:space-between;gap:12px;">{f.q}<span style="color:#F4C13C;">+</span></summary>
+          <p style="font-size:calc(15px * var(--fs, 1));color:#6b6157;line-height:1.75;margin:0 0 14px;">{f.a}</p>
           {f.link && (
             <p style="margin:0 0 18px;">
-              <a href={f.link.href} style="color:#8A6A18;font-weight:600;font-size:14.5px;text-decoration:none;">{readMore}{f.link.label} →</a>
+              <a href={f.link.href} style="color:#8A6A18;font-weight:600;font-size:calc(14.5px * var(--fs, 1));text-decoration:none;">{readMore}{f.link.label} →</a>
             </p>
           )}
         </details>
