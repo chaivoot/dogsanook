@@ -50,6 +50,7 @@ const fmt = (d: Date) =>
           <div style="padding:20px 22px;">
             <div style="font-size:calc(12px * var(--fs, 1));font-weight:700;color:#DFA714;letter-spacing:.05em;margin-bottom:8px;">{post.data.category}</div>
             <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:calc(21px * var(--fs, 1));color:#2A2521;margin:0 0 12px;line-height:1.4;">{post.data.title}</h2>
+            <p style="font-size:14px;color:#7c7266;line-height:1.65;margin:-4px 0 10px;">{post.data.description}</p>
             <div style="font-size:calc(12.5px * var(--fs, 1));color:#b0a595;">{fmt(post.data.pubDate)}</div>
           </div>
         </a>
