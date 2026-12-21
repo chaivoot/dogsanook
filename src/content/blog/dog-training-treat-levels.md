@@ -4,8 +4,8 @@ description: "ขนมฝึกหมาไม่ได้มีแค่ให
 category: "รางวัลและขนม"
 group: "method"
 pubDate: 2026-12-21
-heroImage: "/uploads/reward-calm-behavior.jpg"
-heroAlt: "น้องหมานั่งสงบข้างเจ้าของในสวน ภาพประกอบเรื่องการเลือกใช้ขนมฝึกหมาให้เหมาะกับสถานการณ์"
+heroImage: "/uploads/dog-training-treat-levels.jpg"
+heroAlt: "มอมแมม สุนัขพันธุ์เชลตี้ เงยหน้ามองรอขนมระหว่างเล่นเกม Safe Spot ในบ้าน"
 draft: false
 ---
 
