@@ -45,6 +45,16 @@
   --radius-lg: 26px;
   --section-y: clamp(56px, 8vw, 110px);
   --gutter: clamp(16px, 4vw, 48px);
+
+  /* ---- Text scale ----
+   * Anuphan's Thai glyphs read small, so body-range sizes (11-21px) are
+   * written as calc(Npx * var(--fs, 1)) and grow on phones (owner feedback,
+   * Dec 2026). Use the same pattern for new text. Headings use clamp(). */
+  --fs: 1;
+}
+
+@media (max-width: 640px) {
+  :root { --fs: 1.12; }
 }
 
 * { box-sizing: border-box; }
@@ -91,16 +101,16 @@ details summary::-webkit-details-marker { display: none; }
 /* Legal / long-form text pages (terms, privacy) */
 .legal { max-width: 800px; margin: 0 auto; padding: clamp(36px, 6vw, 64px) var(--gutter); }
 .legal h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 5vw, 44px); color: var(--ink-hero); margin: 0 0 8px; line-height: 1.25; }
-.legal .updated { color: var(--muted); font-size: 14px; margin: 0 0 30px; }
+.legal .updated { color: var(--muted); font-size: calc(14px * var(--fs, 1)); margin: 0 0 30px; }
 .legal h2 { font-family: var(--font-display); font-weight: 400; font-size: 23px; color: var(--ink-hero); margin: 34px 0 10px; line-height: 1.3; }
-.legal h3 { font-weight: 700; font-size: 18px; color: var(--ink-hero); margin: 22px 0 8px; }
-.legal p, .legal li { font-size: 16px; line-height: 1.85; color: var(--ink-soft); }
+.legal h3 { font-weight: 700; font-size: calc(18px * var(--fs, 1)); color: var(--ink-hero); margin: 22px 0 8px; }
+.legal p, .legal li { font-size: calc(16px * var(--fs, 1)); line-height: 1.85; color: var(--ink-soft); }
 .legal p { margin: 0 0 16px; }
 .legal ul, .legal ol { padding-left: 22px; margin: 0 0 18px; }
 .legal li { margin-bottom: 6px; }
 .legal a { color: var(--gold-text); }
 .legal strong { color: var(--ink-hero); }
-.legal .lead { font-size: 17px; }
+.legal .lead { font-size: calc(17px * var(--fs, 1)); }
 
 /* Lazy YouTube facade - loads only a thumbnail; the nocookie player is
    injected on click (see BaseLayout script). Works in .astro via the

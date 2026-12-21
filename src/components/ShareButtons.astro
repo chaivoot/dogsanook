@@ -77,14 +77,14 @@ const lineHref = `https://social-plugins.line.me/lineit/share?url=${enc}`;
     gap: 8px;
   }
   .share-bar--top .share-btn {
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
     padding: 8px 14px;
   }
   .share-bar--top .share-label {
-    font-size: 13px;
+    font-size: calc(13px * var(--fs, 1));
   }
   .share-label {
-    font-size: 14px;
+    font-size: calc(14px * var(--fs, 1));
     font-weight: 700;
     color: #8a6a18;
     margin-right: 2px;
@@ -93,7 +93,7 @@ const lineHref = `https://social-plugins.line.me/lineit/share?url=${enc}`;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fs, 1));
     font-weight: 700;
     line-height: 1;
     padding: 10px 16px;

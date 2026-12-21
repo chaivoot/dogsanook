@@ -105,10 +105,10 @@ const videoSchema = post.data.heroVideo
   {videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
   <Nav />
   <main style="max-width:760px;margin:0 auto;padding:clamp(32px,6vw,64px) clamp(16px,4vw,48px);">
-    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;color:#8A6A18;font-weight:600;font-size:14px;text-decoration:none;margin-bottom:22px;">← กลับไปหน้าบทความ</a>
-    <div style="font-size:12.5px;font-weight:700;color:#DFA714;letter-spacing:.05em;margin-bottom:10px;">{post.data.category}</div>
+    <a href="/blog" style="display:inline-flex;align-items:center;gap:6px;color:#8A6A18;font-weight:600;font-size:calc(14px * var(--fs, 1));text-decoration:none;margin-bottom:22px;">← กลับไปหน้าบทความ</a>
+    <div style="font-size:calc(12.5px * var(--fs, 1));font-weight:700;color:#DFA714;letter-spacing:.05em;margin-bottom:10px;">{post.data.category}</div>
     <h1 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(28px,4.6vw,44px);line-height:1.25;margin:0 0 12px;color:#2A2521;">{post.data.title}</h1>
-    <div style="font-size:13.5px;color:#b0a595;margin-bottom:26px;">เขียนโดย <a href="/dog-trainer" rel="author" style="color:#8A6A18;font-weight:600;text-decoration:none;">ครู{site.teacher}</a> · {fmt(post.data.pubDate)}</div>
+    <div style="font-size:calc(13.5px * var(--fs, 1));color:#b0a595;margin-bottom:26px;">เขียนโดย <a href="/dog-trainer" rel="author" style="color:#8A6A18;font-weight:600;text-decoration:none;">ครู{site.teacher}</a> · {fmt(post.data.pubDate)}</div>
     <ShareButtons path={`/blog/${post.id}`} variant="top" />
     {post.data.heroVideo ? (
       <video
@@ -133,8 +133,8 @@ const videoSchema = post.data.heroVideo
     <ShareButtons path={`/blog/${post.id}`} />
     <RelatedPosts post={post} />
     <div style="margin-top:44px;padding:26px 28px;background:#F2E9D8;border-radius:20px;text-align:center;">
-      <p style="margin:0 0 16px;font-weight:600;font-size:17px;color:#2A2521;">อยากให้น้องเริ่มเล่นไปฝึกไป?</p>
-      <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold" style="font-size:16px;padding:13px 26px;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 4px 0 #DFA714'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 0 #DFA714'"><span>💬</span> แอด LINE ปรึกษาฟรี</a>
+      <p style="margin:0 0 16px;font-weight:600;font-size:calc(17px * var(--fs, 1));color:#2A2521;">อยากให้น้องเริ่มเล่นไปฝึกไป?</p>
+      <a href={site.lineUrl} target="_blank" rel="noopener" class="btn-gold" style="font-size:calc(16px * var(--fs, 1));padding:13px 26px;" onmouseover="this.style.transform='translateY(2px)';this.style.boxShadow='0 4px 0 #DFA714'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 0 #DFA714'"><span>💬</span> แอด LINE ปรึกษาฟรี</a>
     </div>
   </main>
   <Footer />
@@ -154,18 +154,18 @@ const videoSchema = post.data.heroVideo
 
 <style>
   .prose :global(h2) { font-family: 'Anuphan', sans-serif; font-weight: 400; font-size: 26px; color: #2A2521; margin: 34px 0 12px; line-height: 1.3; }
-  .prose :global(h3) { font-weight: 700; font-size: 20px; color: #2A2521; margin: 26px 0 10px; }
-  .prose :global(p) { font-size: 18px; line-height: 1.85; color: #3f3830; margin: 0 0 18px; }
-  .prose :global(ul), .prose :global(ol) { font-size: 18px; line-height: 1.85; color: #3f3830; padding-left: 24px; margin: 0 0 18px; }
+  .prose :global(h3) { font-weight: 700; .prose; color: #2A2521; margin: 26px 0 10px; }
+  .prose :global(p) { .prose; line-height: 1.85; color: #3f3830; margin: 0 0 18px; }
+  .prose :global(ul), .prose :global(ol) { .prose; line-height: 1.85; color: #3f3830; padding-left: 24px; margin: 0 0 18px; }
   .prose :global(li) { margin-bottom: 8px; }
   .prose :global(a) { color: #8A6A18; text-decoration: underline; }
   .prose :global(strong) { color: #2A2521; }
-  .prose :global(.source-note) { font-size: 15px; line-height: 1.6; color: #8A6A18; text-align: center; border-top: 1px dashed #E2D6BF; border-bottom: 1px dashed #E2D6BF; padding: 10px 0; margin: 30px 0; }
+  .prose :global(.source-note) { .prose; line-height: 1.6; color: #8A6A18; text-align: center; border-top: 1px dashed #E2D6BF; border-bottom: 1px dashed #E2D6BF; padding: 10px 0; margin: 30px 0; }
   /* Anuphan's Thai glyphs read small: go bigger on phones (owner feedback, Dec 2026). */
   @media (max-width: 640px) {
-    .prose :global(p), .prose :global(ul), .prose :global(ol) { font-size: 19.5px; line-height: 1.8; }
+    .prose :global(p), .prose :global(ul), .prose :global(ol) { .prose; line-height: 1.8; }
     .prose :global(h2) { font-size: 27px; }
-    .prose :global(h3) { font-size: 21px; }
+    .prose :global(h3) { .prose; }
   }
   .prose :global(blockquote) { border-left: 4px solid #8A6A18; background: #F2E9D8; margin: 0 0 18px; padding: 14px 22px; border-radius: 0 14px 14px 0; }
 </style>
