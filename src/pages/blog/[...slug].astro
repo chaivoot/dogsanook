@@ -155,11 +155,17 @@ const videoSchema = post.data.heroVideo
 <style>
   .prose :global(h2) { font-family: 'Anuphan', sans-serif; font-weight: 400; font-size: 26px; color: #2A2521; margin: 34px 0 12px; line-height: 1.3; }
   .prose :global(h3) { font-weight: 700; font-size: 20px; color: #2A2521; margin: 26px 0 10px; }
-  .prose :global(p) { font-size: 17px; line-height: 1.9; color: #4a423a; margin: 0 0 18px; }
-  .prose :global(ul), .prose :global(ol) { font-size: 17px; line-height: 1.9; color: #4a423a; padding-left: 24px; margin: 0 0 18px; }
+  .prose :global(p) { font-size: 18px; line-height: 1.85; color: #3f3830; margin: 0 0 18px; }
+  .prose :global(ul), .prose :global(ol) { font-size: 18px; line-height: 1.85; color: #3f3830; padding-left: 24px; margin: 0 0 18px; }
   .prose :global(li) { margin-bottom: 8px; }
   .prose :global(a) { color: #8A6A18; text-decoration: underline; }
   .prose :global(strong) { color: #2A2521; }
-  .prose :global(.source-note) { font-size: 14px; line-height: 1.6; color: #8A6A18; text-align: center; border-top: 1px dashed #E2D6BF; border-bottom: 1px dashed #E2D6BF; padding: 10px 0; margin: 30px 0; }
+  .prose :global(.source-note) { font-size: 15px; line-height: 1.6; color: #8A6A18; text-align: center; border-top: 1px dashed #E2D6BF; border-bottom: 1px dashed #E2D6BF; padding: 10px 0; margin: 30px 0; }
+  /* Anuphan's Thai glyphs read small: go bigger on phones (owner feedback, Dec 2026). */
+  @media (max-width: 640px) {
+    .prose :global(p), .prose :global(ul), .prose :global(ol) { font-size: 19.5px; line-height: 1.8; }
+    .prose :global(h2) { font-size: 27px; }
+    .prose :global(h3) { font-size: 21px; }
+  }
   .prose :global(blockquote) { border-left: 4px solid #8A6A18; background: #F2E9D8; margin: 0 0 18px; padding: 14px 22px; border-radius: 0 14px 14px 0; }
 </style>
