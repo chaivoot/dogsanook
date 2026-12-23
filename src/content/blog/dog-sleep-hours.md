@@ -4,8 +4,9 @@ description: "หมานอนวันละกี่ชั่วโมงถ
 category: "การนอนของหมา"
 group: "life"
 pubDate: 2026-12-23
-heroImage: "/uploads/dog-training-puppy.jpg"
-heroAlt: "ลูกสุนัขนอนหลับหงายท้องอย่างสบายบนเบาะนุ่ม ข้างตุ๊กตาตัวโปรด"
+heroImage: "/uploads/dog-sleep-hours.jpg"
+heroAlt: "มอมแมม สุนัขพันธุ์เชลตี้ นอนหลับหงายท้องบิดตัวอย่างสบายบนเตียง"
+heroRatio: "4/3"
 draft: false
 ---
 
