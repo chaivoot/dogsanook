@@ -4,8 +4,9 @@ description: "ของเล่นลับสมองหมา หรือ e
 category: "ของเล่นหมา"
 group: "life"
 pubDate: 2026-12-24
-heroImage: "/uploads/dog-training-snuffle-mat.jpg"
-heroAlt: "มอมแมม สุนัขพันธุ์เชลตี้ ใช้จมูกดุนหาขนมในพรมดมกลิ่น ของเล่นลับสมองที่ใช้ฝึกความพยายาม"
+heroImage: "/uploads/dog-enrichment-toys.jpg"
+heroAlt: "มอมแมม สุนัขพันธุ์เชลตี้ ยืนยิ้มมองลูกเทนนิสยักษ์สีเหลืองบนสนามหญ้า"
+heroRatio: "4/3"
 draft: false
 ---
 
