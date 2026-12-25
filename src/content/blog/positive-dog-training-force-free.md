@@ -64,8 +64,6 @@ Force Free หรือการฝึกแบบไม่ใช้แรงบ
 
 ขอพูดตรง ๆ ด้วยว่า ครูสาย force free ก็ใช้ช่อง P- บ้าง เช่น น้องกระโดดใส่ เราหันหลังให้สักครู่ หรือน้องงับมือแรง เกมก็หยุด แต่ใช้แบบเบาที่สุด และใช้เมื่อจำเป็น เพราะสิ่งที่สำคัญกว่าคือการจัดสภาพแวดล้อมให้น้องทำถูกได้ตั้งแต่แรก (อ่านเพิ่ม: [จัดสภาพแวดล้อมให้น้องทำถูกตั้งแต่แรก](/blog/antecedent-arrangement))
 
-หลักการนี้ตรงกับมาตรฐานที่องค์กรครูฝึกระดับสากลใช้ เช่น หลัก LIMA (Least Intrusive, Minimally Aversive) คือเลือกวิธีที่รุกล้ำน้อยที่สุดและสร้างความไม่สบายใจให้น้องน้อยที่สุดก่อนเสมอ ซึ่งเป็นแนวทางที่ครูฝึกที่ได้ใบรับรอง CPDT-KA ต้องยึด (อ่านเพิ่ม: [CPDT-KA คืออะไร](/blog/cpdt-ka-certification))
-
 ## เวลาเลือกครูฝึก ถามแบบนี้ดีกว่าถามว่า "ฝึกเชิงบวกไหม"
 
 - **ถ้าน้องทำผิด หรือทำไม่ได้ ครูจะทำอะไร?**
@@ -90,7 +88,5 @@ Force Free หรือการฝึกแบบไม่ใช้แรงบ
 ## อ้างอิง
 
 American Veterinary Society of Animal Behavior (AVSAB) เรื่อง Position Statement on Humane Dog Training [avsab.org](https://avsab.org/resources/position-statements/)
-
-Certification Council for Professional Dog Trainers (CCPDT) เรื่อง LIMA และมาตรฐานวิชาชีพ [ccpdt.org](https://www.ccpdt.org/)
 
 Pet Professional Guild เรื่องนิยามการฝึกแบบ Force Free [petprofessionalguild.com](https://www.petprofessionalguild.com/)
