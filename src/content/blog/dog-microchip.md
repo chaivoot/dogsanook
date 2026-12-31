@@ -4,8 +4,8 @@ description: "ฝังไมโครชิพหมาคืออะไร �
 category: "ไมโครชิพ"
 group: "life"
 pubDate: 2026-12-29
-heroImage: "/uploads/dog-microchip.jpg"
-heroAlt: "อินโฟกราฟิกเรื่องฝังไมโครชิพหมา 4 ข้อ ช่วยให้หมาหลงได้กลับบ้านมากขึ้น ชิปไม่ใช่ GPS ข้อมูลไม่อัปเดตคือปัญหาอันดับหนึ่ง และไมโครชิพต้องไปคู่กับการทำหมัน"
+heroImage: "/uploads/dog-microchip-scan.jpg"
+heroAlt: "สัตวแพทย์ใช้เครื่องสแกนอ่านไมโครชิพบริเวณคอของสุนัขชิบะที่นั่งยิ้มอย่างสบายใจ"
 heroRatio: "4/3"
 draft: false
 ---

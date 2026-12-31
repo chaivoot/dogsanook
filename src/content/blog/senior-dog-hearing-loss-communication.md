@@ -4,8 +4,8 @@ description: "เมื่อหมาแก่ตัวลง หูอาจ�
 category: "ดูแลหมาแก่"
 group: "life"
 pubDate: 2026-12-28
-heroImage: "/uploads/senior-dog-hearing-loss-hand-signals.jpg"
-heroAlt: "อินโฟกราฟิกสัญญาณที่ไม่ใช้เสียง 4 แบบของมอมแมม ยกมือขึ้นเท่ากับนั่ง ตบข้างขาเท่ากับมาอยู่ข้างตัว มือแตะประตูเท่ากับนั่งรอก่อนเปิด และสะกิดตัวเท่ากับหันมาหาเรา"
+heroImage: "/uploads/senior-dog-hand-signal.jpg"
+heroAlt: "สุนัขขนยาวสีน้ำตาลขาวนั่งเงยหน้ามองมือเจ้าของที่ยื่นออกมาเป็นสัญญาณมือ กลางสวนที่มีแสงแดดอ่อน"
 heroRatio: "4/3"
 draft: false
 ---
