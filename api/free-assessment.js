@@ -34,7 +34,7 @@ export async function POST(request) {
   if (clean(d.website)) return json(200, { ok: true }); // honeypot: bots fill it, people never see it
 
   const f = {
-    owner: clean(d.owner), phone: clean(d.phone), dog: clean(d.dog), breed: clean(d.breed),
+    owner: clean(d.owner), phone: clean(d.phone), dog: clean(d.dog), breed: clean(d.breed), age: clean(d.age),
     zone: clean(d.zone), detail: clean(d.detail), place: clean(d.place), time: clean(d.time),
   };
   const problems = Array.isArray(d.problems) ? d.problems.slice(0, 12).map(clean).filter(Boolean) : [];
@@ -51,7 +51,8 @@ export async function POST(request) {
     'ชื่อเจ้าของ: ' + f.owner,
     'เบอร์โทร: ' + f.phone,
     'ชื่อน้อง: ' + f.dog,
-    'พันธุ์ และอายุ: ' + f.breed,
+    'พันธุ์: ' + f.breed,
+    'อายุ: ' + (f.age || '-'),
     'เรื่องที่อยากให้ช่วย: ' + (problems.length ? problems.join(', ') : '-'),
   ];
   if (f.detail) lines.push('เล่าเพิ่มเติม: ' + f.detail);
