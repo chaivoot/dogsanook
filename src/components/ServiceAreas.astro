@@ -51,6 +51,13 @@ const copy = {
         )
       ))}
     </div>
+    {lang === 'th' && (
+      <div style="margin:28px auto 0;max-width:560px;background:#E3F1EF;border-radius:18px;padding:20px 22px;">
+        <p style="font-family:'Prompt',sans-serif;font-weight:700;font-size:calc(18px * var(--fs, 1));color:#0E6360;margin:0 0 6px;">บ้านอยู่ใน 6 โซนนี้ ครูไปประเมินน้องให้ฟรีถึงบ้าน</p>
+        <p style="font-size:calc(14.5px * var(--fs, 1));color:#5a5249;line-height:1.7;margin:0 0 14px;">กรอกฟอร์มสั้น ๆ แล้วส่งเข้า LINE ครูจะติดต่อกลับเพื่อนัดวัน</p>
+        <a href="/free-assessment" class="btn-gold" style="display:inline-flex;font-size:calc(16px * var(--fs, 1));padding:13px 26px;">จองประเมินฟรีถึงบ้าน</a>
+      </div>
+    )}
     <p style="font-size:calc(14.5px * var(--fs, 1));color:#7c7266;line-height:1.7;margin:24px 0 0;">{copy.nearbyPre}{nearby.join(' · ')}{copy.nearbyPost}</p>
   </div>
 </section>
