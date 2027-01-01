@@ -10,9 +10,11 @@ import { site } from '../config/site';
 // - The only stated condition: the home must be in one of the 6 zones.
 //   Out-of-zone visitors get the usual catch-all ("ทัก LINE ถามโซนคุณได้"),
 //   never a wider-area announcement (CLAUDE.md §7).
-// - The form stores nothing: it builds a summary and opens the LINE OA chat
-//   with the text prefilled (line.me/R/oaMessage), so the customer taps send
-//   and the conversation continues in LINE. No token, no server, no quota.
+// - Two paths on submit (owner choice): (1) open the LINE OA chat with the
+//   summary prefilled (line.me/R/oaMessage), customer taps send; (2) POST to
+//   /api/free-assessment, which pushes the same summary from the OA to the
+//   owner's own LINE (api/free-assessment.js, 1 quota message each). Nothing
+//   is stored on the site.
 // - Linked from the LINE rich menu.
 
 const pageUrl = `${site.domain}/free-assessment`;
@@ -130,7 +132,7 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
         <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(24px,4vw,36px);line-height:1.25;margin:0 0 10px;color:#2A2521;text-align:center;">จองประเมินฟรี</h2>
         <p style="font-size:calc(15.5px * var(--fs, 1));color:#5a5249;line-height:1.75;margin:0 0 28px;text-align:center;">กรอกแล้วกดส่ง ระบบจะเปิดแชต LINE หมาสนุกพร้อมข้อความที่กรอกไว้ กดส่งในแชตอีกครั้ง ครูจะตอบกลับเพื่อนัดวันครับ</p>
 
-        <form id="fa-form" novalidate style="background:#fff;border:1px solid rgba(140,120,80,.16);border-radius:22px;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:20px;">
+        <form id="fa-form" novalidate style="position:relative;background:#fff;border:1px solid rgba(140,120,80,.16);border-radius:22px;padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:20px;">
           <div>
             <label for="fa-owner" style={label}>ชื่อเจ้าของ</label>
             <input id="fa-owner" name="owner" type="text" autocomplete="name" required style={input} />
@@ -181,6 +183,11 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
             <p style="font-size:calc(13.5px * var(--fs, 1));color:#7c7266;margin:7px 0 0;">{site.hours}</p>
           </div>
 
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+            <label for="fa-website">เว็บไซต์</label>
+            <input id="fa-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
           <p id="fa-error" hidden role="alert" style="font-size:calc(14.5px * var(--fs, 1));color:#a33b2b;margin:0;"></p>
 
           <button id="fa-submit" type="submit" style="font:inherit;cursor:pointer;border:0;background:#F4C13C;color:#20302F;font-weight:700;font-size:calc(18px * var(--fs, 1));padding:16px 24px;border-radius:999px;box-shadow:0 6px 0 #DFA714;">ส่งเข้า LINE หมาสนุก</button>
@@ -193,7 +200,7 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
             </div>
           </div>
 
-          <p style="font-size:calc(13px * var(--fs, 1));color:#7c7266;line-height:1.7;margin:0;">ข้อมูลไม่ถูกเก็บไว้บนเว็บ ส่งถึงครูผ่านแชต LINE เท่านั้น ดู<a href="/privacy" style="color:#0E6360;">นโยบายความเป็นส่วนตัว</a></p>
+          <p style="font-size:calc(13px * var(--fs, 1));color:#7c7266;line-height:1.7;margin:0;">ข้อมูลไม่ถูกเก็บไว้บนเว็บ ส่งถึงครูผ่าน LINE เท่านั้น ดู<a href="/privacy" style="color:#0E6360;">นโยบายความเป็นส่วนตัว</a></p>
         </form>
 
         <p style="font-size:calc(15px * var(--fs, 1));color:#5a5249;line-height:1.75;margin:24px 0 0;text-align:center;">อยากดูราคาคอร์สก่อน <a href="/course" style="color:#0E6360;font-weight:700;">ดูแพ็กเกจและราคา</a></p>
@@ -268,6 +275,18 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
         if (val('fa-time')) lines.push('วันเวลาที่สะดวก: ' + val('fa-time'));
         lastText = lines.join('\n');
         if (window.gtag) window.gtag('event', 'free_assessment_submit', { zone: zone.value });
+        try {
+          fetch('/api/free-assessment', {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              owner: val('fa-owner'), phone: val('fa-phone'), dog: val('fa-dog'), breed: val('fa-breed'),
+              problems: probs, detail: val('fa-detail'), zone: zone.value, place: val('fa-place'),
+              time: val('fa-time'), website: val('fa-website'),
+            }),
+          }).catch(function () {});
+        } catch (x) {}
         done.hidden = false;
         window.location.href = 'https://line.me/R/oaMessage/' + encodeURIComponent(oaId) + '/?' + encodeURIComponent(lastText);
       });
