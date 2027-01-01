@@ -41,8 +41,9 @@ export async function POST(request) {
   if (!f.owner || !f.phone || !f.dog || !f.breed || !ZONES.includes(f.zone)) return json(400, { ok: false });
   if (f.phone.replace(/\D/g, '').length < 9) return json(400, { ok: false });
 
-  const token = process.env.LINE_CHANNEL_ACCESS_TOKEN;
-  const to = process.env.LINE_NOTIFY_TO;
+  // Tolerate common paste mistakes: surrounding quotes/spaces or a leading "Bearer ".
+  const token = (process.env.LINE_CHANNEL_ACCESS_TOKEN || '').trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '');
+  const to = (process.env.LINE_NOTIFY_TO || '').trim();
   if (!token || !to) return json(503, { ok: false });
 
   const lines = [
@@ -68,7 +69,9 @@ export async function POST(request) {
       body: JSON.stringify({ to, messages: [{ type: 'text', text: lines.join('\n').slice(0, 4900) }] }),
     });
     if (!r.ok) {
-      console.error('LINE push failed', r.status); // status only, no customer data
+      // Status + token length only (never the token or customer data). A 32-char
+      // token on a 401 means the Channel secret was pasted instead of the token.
+      console.error('LINE push failed', r.status, 'tokenLen', token.length, 'toOk', /^U[0-9a-f]{32}$/.test(to));
       return json(502, { ok: false });
     }
   } catch {
