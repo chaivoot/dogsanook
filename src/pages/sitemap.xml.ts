@@ -20,6 +20,7 @@ export const GET: APIRoute = async () => {
     // English site (phase 1: landing).
     { loc: `${site.domain}/en`, priority: '0.9', alternates: homeAlternates },
     { loc: `${site.domain}/course`, priority: '0.8' },
+    { loc: `${site.domain}/free-assessment`, priority: '0.8' },
     { loc: `${site.domain}/dog-trainer`, priority: '0.7' },
     { loc: `${site.domain}/mommam`, priority: '0.6' },
     // Service hub pages (commercial-intent landing pages).
