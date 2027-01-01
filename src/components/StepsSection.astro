@@ -7,7 +7,7 @@ const copy = {
     h2: 'เริ่มฝึกหมายังไง',
     steps: [
       { n: '01', title: 'แอด LINE เล่าเรื่องน้อง', body: 'ทักมาเล่าปัญหา เราตอบเอง ปรึกษาฟรี' },
-      { n: '02', title: 'นัดประเมิน + วางแผนถึงบ้าน', body: 'เจอน้องตัวจริง ประเมิน แล้ววางแผนเฉพาะตัว' },
+      { n: '02', title: 'นัดประเมิน + วางแผนถึงบ้าน', body: 'เจอน้องตัวจริง ประเมิน แล้ววางแผนเฉพาะตัว', cta: { href: '/free-assessment', label: 'จองประเมินฟรีถึงบ้าน →' } },
       { n: '03', title: 'เริ่มคอร์สเล่นไปฝึกไป', body: 'ลงมือฝึกจริง สนุกทั้งคนทั้งหมา' },
     ],
   },
@@ -20,7 +20,7 @@ const copy = {
     ],
   },
 }[lang];
-const steps = copy.steps;
+const steps = copy.steps as { n: string; title: string; body: string; cta?: { href: string; label: string } }[];
 ---
 <section data-reveal style="background:#FBF8F1;padding:clamp(40px,6vw,76px) clamp(16px,4vw,48px);">
   <div style="max-width:1000px;margin:0 auto;">
@@ -32,6 +32,9 @@ const steps = copy.steps;
           <div style="width:44px;height:3px;background:#8A6A18;margin:12px auto 18px;border-radius:2px;"></div>
           <h3 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:calc(20px * var(--fs, 1));color:#2A2521;margin:0 0 8px;">{s.title}</h3>
           <p style="font-size:calc(15px * var(--fs, 1));color:#7c7266;line-height:1.7;margin:0;">{s.body}</p>
+          {s.cta && (
+            <a href={s.cta.href} style="display:inline-block;margin-top:16px;background:#0E6360;color:#FBF8F1;font-weight:700;font-size:calc(15px * var(--fs, 1));padding:11px 22px;border-radius:999px;text-decoration:none;box-shadow:0 4px 0 #0a4d4a;">{s.cta.label}</a>
+          )}
         </div>
       ))}
     </div>
