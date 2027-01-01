@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import OtherZones from '../components/OtherZones.astro';
+import ZonePricing from '../components/ZonePricing.astro';
 import StudentShowcase from '../components/StudentShowcase.astro';
 import { site } from '../config/site';
 
@@ -34,7 +35,7 @@ const faqs = [
   },
   {
     q: 'ราคาเท่าไหร่?',
-    a: 'คิดเป็นรายเคส เพราะน้องแต่ละตัวและเป้าหมายต่างกัน ทักมาเล่าเรื่องน้องทาง LINE ปรึกษาฟรี แล้วจะประเมินให้ว่าควรเริ่มยังไง',
+    a: 'คอร์สฝึกถึงบ้าน ครั้งละ 45-60 นาที มี 3 แพ็กเกจ: 2 ครั้ง 5,500 บาท · 4 ครั้ง 9,000 บาท · 6 ครั้ง 12,000 บาท หรือฝึกครั้งเดียว 3,500 บาท หมาตัวที่สองในบ้านเดียวกันลด 50% ถ้ายังไม่แน่ใจว่าแบบไหนเหมาะกับน้อง บ้านในโซนนี้จองให้ครูไปประเมินฟรีถึงบ้านก่อนได้',
   },
 ];
 
@@ -140,6 +141,8 @@ const faqSchema = {
         <p style="font-size:calc(14.5px * var(--fs, 1));line-height:1.8;color:#6b6157;margin:0;background:#fff;border:1px dashed #8A6A18;border-radius:12px;padding:14px 18px;">ตอนนี้เน้นพื้นฐานและมารยาทของหมาทั่วไป - เคสก้าวร้าว กัด หรือระแวงรุนแรง ขอคุยเป็นเคสก่อนนะครับ</p>
       </div>
     </section>
+
+    <ZonePricing zone="สุวรรณภูมิ" />
 
     <section style="background:#FBF8F1;padding:clamp(48px,7vw,88px) clamp(16px,4vw,48px);">
       <div style="max-width:760px;margin:0 auto;">
