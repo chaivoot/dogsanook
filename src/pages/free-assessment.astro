@@ -146,8 +146,82 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
             <input id="fa-dog" name="dog" type="text" required style={input} />
           </div>
           <div>
-            <label for="fa-breed" style={label}>พันธุ์ และอายุ <span style={hint}>เช่น พุดเดิ้ล 8 เดือน</span></label>
-            <input id="fa-breed" name="breed" type="text" required style={input} />
+            <label for="fa-breed" style={label}>พันธุ์ <span style={hint}>พิมพ์ 2-3 ตัวแล้วเลือกจากรายชื่อ ไทยหรืออังกฤษก็ได้</span></label>
+            <input id="fa-breed" name="breed" type="text" list="fa-breeds" autocomplete="off" required style={input} />
+            <datalist id="fa-breeds">
+              <option value="พันทาง (Mixed)"></option>
+              <option value="ไม่ทราบพันธุ์"></option>
+              <option value="ไทยหลังอาน (Thai Ridgeback)"></option>
+              <option value="บางแก้ว (Thai Bangkaew)"></option>
+              <option value="ไทยพื้นบ้าน"></option>
+              <option value="พุดเดิ้ล (Poodle)"></option>
+              <option value="ทอยพุดเดิ้ล (Toy Poodle)"></option>
+              <option value="ปอมเมอเรเนียน (Pomeranian)"></option>
+              <option value="ชิวาวา (Chihuahua)"></option>
+              <option value="ชิสุ (Shih Tzu)"></option>
+              <option value="มอลทีส (Maltese)"></option>
+              <option value="ยอร์คเชียร์เทอร์เรีย (Yorkshire Terrier)"></option>
+              <option value="ปั๊ก (Pug)"></option>
+              <option value="เฟรนช์บูลด็อก (French Bulldog)"></option>
+              <option value="อิงลิชบูลด็อก (English Bulldog)"></option>
+              <option value="บีเกิ้ล (Beagle)"></option>
+              <option value="คอร์กี้ (Corgi)"></option>
+              <option value="ชิบะ อินุ (Shiba Inu)"></option>
+              <option value="อากิตะ (Akita)"></option>
+              <option value="ไซบีเรียน ฮัสกี้ (Siberian Husky)"></option>
+              <option value="อลาสกัน มาลามิวท์ (Alaskan Malamute)"></option>
+              <option value="ซามอยด์ (Samoyed)"></option>
+              <option value="โกลเด้น รีทรีฟเวอร์ (Golden Retriever)"></option>
+              <option value="ลาบราดอร์ รีทรีฟเวอร์ (Labrador Retriever)"></option>
+              <option value="บอร์เดอร์ คอลลี่ (Border Collie)"></option>
+              <option value="เชตแลนด์ ชีพด็อก (Shetland Sheepdog)"></option>
+              <option value="ออสเตรเลียน เชพเพิร์ด (Australian Shepherd)"></option>
+              <option value="รัฟ คอลลี่ (Rough Collie)"></option>
+              <option value="เยอรมัน เชพเพิร์ด (German Shepherd)"></option>
+              <option value="เบลเยียม มาลินอยส์ (Belgian Malinois)"></option>
+              <option value="ดัชชุน (Dachshund)"></option>
+              <option value="มินิเอเจอร์ ชเนาเซอร์ (Miniature Schnauzer)"></option>
+              <option value="แจ็ค รัสเซล เทอร์เรีย (Jack Russell Terrier)"></option>
+              <option value="บิชอง ฟริเซ่ (Bichon Frise)"></option>
+              <option value="ชิน (Japanese Chin)"></option>
+              <option value="ปักกิ่ง (Pekingese)"></option>
+              <option value="ลาซา แอปโซ (Lhasa Apso)"></option>
+              <option value="คาวาเลียร์ คิง ชาร์ลส์ สแปเนียล (Cavalier King Charles Spaniel)"></option>
+              <option value="ค็อกเกอร์ สแปเนียล (Cocker Spaniel)"></option>
+              <option value="บอสตัน เทอร์เรีย (Boston Terrier)"></option>
+              <option value="เวลช์ คอร์กี้ เพมโบรก (Pembroke Welsh Corgi)"></option>
+              <option value="ชาเป่ย (Shar Pei)"></option>
+              <option value="เชาเชา (Chow Chow)"></option>
+              <option value="ดัลเมเชียน (Dalmatian)"></option>
+              <option value="ร็อตไวเลอร์ (Rottweiler)"></option>
+              <option value="โดเบอร์แมน (Doberman)"></option>
+              <option value="บ็อกเซอร์ (Boxer)"></option>
+              <option value="อเมริกัน บูลลี่ (American Bully)"></option>
+              <option value="พิทบูล (Pit Bull)"></option>
+              <option value="เกรทเดน (Great Dane)"></option>
+              <option value="เซนต์เบอร์นาร์ด (Saint Bernard)"></option>
+              <option value="เบอร์นีส เมาน์เทน ด็อก (Bernese Mountain Dog)"></option>
+              <option value="ไวมาราเนอร์ (Weimaraner)"></option>
+              <option value="วิปเพ็ท (Whippet)"></option>
+              <option value="อิตาเลียน เกรย์ฮาวด์ (Italian Greyhound)"></option>
+              <option value="บาเซนจิ (Basenji)"></option>
+              <option value="บาสเซ็ต ฮาวด์ (Basset Hound)"></option>
+              <option value="เวสต์ ไฮแลนด์ ไวท์ เทอร์เรีย (West Highland White Terrier)"></option>
+              <option value="สก็อตติช เทอร์เรีย (Scottish Terrier)"></option>
+              <option value="ปาปิยอง (Papillon)"></option>
+              <option value="มินิเอเจอร์ พินเชอร์ (Miniature Pinscher)"></option>
+              <option value="แจแปนนิส สปิตซ์ (Japanese Spitz)"></option>
+              <option value="คีสฮอนด์ (Keeshond)"></option>
+              <option value="ฮาวานีส (Havanese)"></option>
+              <option value="คอตง เดอ ตูเลียร์ (Coton de Tulear)"></option>
+              <option value="โกลเด้นดูเดิ้ล (Goldendoodle)"></option>
+              <option value="ลาบราดูเดิ้ล (Labradoodle)"></option>
+              <option value="มอลทีพู (Maltipoo)"></option>
+            </datalist>
+          </div>
+          <div>
+            <label for="fa-age" style={label}>อายุ <span style={hint}>เช่น 4 เดือน หรือ 2 ปี</span></label>
+            <input id="fa-age" name="age" type="text" required style={input} />
           </div>
           <fieldset style="border:0;padding:0;margin:0;">
             <legend style={label}>อยากให้ช่วยเรื่องไหน <span style={hint}>เลือกได้หลายข้อ</span></legend>
@@ -193,7 +267,12 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
           <button id="fa-submit" type="submit" style="font:inherit;cursor:pointer;border:0;background:#F4C13C;color:#20302F;font-weight:700;font-size:calc(18px * var(--fs, 1));padding:16px 24px;border-radius:999px;box-shadow:0 6px 0 #DFA714;">ส่งเข้า LINE หมาสนุก</button>
 
           <div id="fa-done" hidden style="background:#E3F1EF;border-radius:14px;padding:16px 18px;font-size:calc(14.5px * var(--fs, 1));line-height:1.75;color:#20302F;">
-            <p style="margin:0 0 8px;">ถ้าแชต LINE ไม่เปิดขึ้นมา กดคัดลอกข้อความ แล้ววางในแชต LINE หมาสนุกได้เลยครับ</p>
+            <p id="fa-sent" hidden style="margin:0 0 10px;font-weight:700;color:#0E6360;font-size:calc(16px * var(--fs, 1));">ครูได้รับข้อมูลของน้องแล้ว จะติดต่อกลับเพื่อนัดวันครับ</p>
+            <div id="fa-desk" hidden style="margin:0 0 12px;">
+              <p style="margin:0 0 10px;">อยากคุยต่อใน LINE สแกน QR นี้ด้วยมือถือเพื่อเปิด LINE หมาสนุก แล้ววางข้อความที่คัดลอกไว้</p>
+              <img src="/uploads/line-qr-dogsanook.png" alt="QR code สำหรับเปิด LINE หมาสนุก @dogsanook" width="160" height="160" style="display:block;width:160px;height:160px;border-radius:10px;background:#fff;" />
+            </div>
+            <p id="fa-mob" style="margin:0 0 8px;">ถ้าแชต LINE ไม่เปิดขึ้นมา กดคัดลอกข้อความ แล้ววางในแชต LINE หมาสนุกได้เลยครับ</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               <button id="fa-copy" type="button" style="font:inherit;cursor:pointer;background:#0E6360;color:#FBF8F1;border:0;font-weight:700;padding:10px 18px;border-radius:999px;">คัดลอกข้อความ</button>
               <a href={site.lineUrl} target="_blank" rel="noopener" style="display:inline-block;background:transparent;color:#0E6360;border:1.5px solid #0E6360;font-weight:700;padding:9px 18px;border-radius:999px;text-decoration:none;">เปิด LINE หมาสนุก</a>
@@ -252,7 +331,7 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         err.hidden = true;
-        var need = [['fa-owner', 'ชื่อเจ้าของ'], ['fa-phone', 'เบอร์โทร'], ['fa-dog', 'ชื่อน้อง'], ['fa-breed', 'พันธุ์ และอายุ'], ['fa-zone', 'โซน']];
+        var need = [['fa-owner', 'ชื่อเจ้าของ'], ['fa-phone', 'เบอร์โทร'], ['fa-dog', 'ชื่อน้อง'], ['fa-breed', 'พันธุ์'], ['fa-age', 'อายุ'], ['fa-zone', 'โซน']];
         var miss = need.filter(function (n) { return !val(n[0]); }).map(function (n) { return n[1]; });
         if (miss.length) {
           err.textContent = 'กรอกให้ครบก่อนนะครับ: ' + miss.join(', ');
@@ -266,7 +345,8 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
           'ชื่อเจ้าของ: ' + val('fa-owner'),
           'เบอร์โทร: ' + val('fa-phone'),
           'ชื่อน้อง: ' + val('fa-dog'),
-          'พันธุ์ และอายุ: ' + val('fa-breed'),
+          'พันธุ์: ' + val('fa-breed'),
+          'อายุ: ' + val('fa-age'),
           'เรื่องที่อยากให้ช่วย: ' + (probs.length ? probs.join(', ') : '-'),
         ];
         if (val('fa-detail')) lines.push('เล่าเพิ่มเติม: ' + val('fa-detail'));
@@ -275,20 +355,39 @@ const hint = 'font-weight:400;color:#7c7266;font-size:calc(13.5px * var(--fs, 1)
         if (val('fa-time')) lines.push('วันเวลาที่สะดวก: ' + val('fa-time'));
         lastText = lines.join('\n');
         if (window.gtag) window.gtag('event', 'free_assessment_submit', { zone: zone.value });
-        try {
-          fetch('/api/free-assessment', {
-            method: 'POST',
-            keepalive: true,
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({
-              owner: val('fa-owner'), phone: val('fa-phone'), dog: val('fa-dog'), breed: val('fa-breed'),
-              problems: probs, detail: val('fa-detail'), zone: zone.value, place: val('fa-place'),
-              time: val('fa-time'), website: val('fa-website'),
-            }),
-          }).catch(function () {});
-        } catch (x) {}
+        var payload = JSON.stringify({
+          owner: val('fa-owner'), phone: val('fa-phone'), dog: val('fa-dog'), breed: val('fa-breed'), age: val('fa-age'),
+          problems: probs, detail: val('fa-detail'), zone: zone.value, place: val('fa-place'),
+          time: val('fa-time'), website: val('fa-website'),
+        });
+        var send = function () {
+          try {
+            return fetch('/api/free-assessment', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: payload })
+              .then(function (r) { return r.ok; }, function () { return false; });
+          } catch (x) { return Promise.resolve(false); }
+        };
+        var ua = navigator.userAgent || '';
+        var mobile = /Android|iPhone|iPad|iPod|Mobile|Line\//i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
         done.hidden = false;
-        window.location.href = 'https://line.me/R/oaMessage/' + encodeURIComponent(oaId) + '/?' + encodeURIComponent(lastText);
+        if (mobile) {
+          // Phone with LINE: open the OA chat with the text prefilled.
+          send();
+          window.location.href = 'https://line.me/R/oaMessage/' + encodeURIComponent(oaId) + '/?' + encodeURIComponent(lastText);
+          return;
+        }
+        // Computer: line.me/R links only redirect to LINE's homepage here, so stay
+        // on the page, copy the text, and show a QR to open the chat on a phone.
+        document.getElementById('fa-mob').hidden = true;
+        document.getElementById('fa-desk').hidden = false;
+        try { navigator.clipboard && navigator.clipboard.writeText(lastText); } catch (x) {}
+        submit.disabled = true;
+        submit.textContent = 'กำลังส่ง...';
+        send().then(function (ok) {
+          submit.textContent = ok ? 'ส่งแล้ว' : 'ส่งเข้า LINE หมาสนุก';
+          submit.disabled = ok;
+          document.getElementById('fa-sent').hidden = !ok;
+          done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
       });
 
       document.getElementById('fa-copy').addEventListener('click', function () {
