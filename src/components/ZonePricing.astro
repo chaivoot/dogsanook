@@ -1,0 +1,40 @@
+---
+// Price summary + free-assessment CTA for the 6 zone pages (Thai only).
+// Numbers must match PricingSection.astro (th) and /course.
+interface Props {
+  zone: string; // e.g. 'กรุงเทพกรีฑา'
+}
+const { zone } = Astro.props;
+
+const packages = [
+  { name: 'Starter', sessions: '2 ครั้ง', total: '5,500', per: '2,750', best: false },
+  { name: 'Basic', sessions: '4 ครั้ง', total: '9,000', per: '2,250', best: false },
+  { name: 'Complete', sessions: '6 ครั้ง', total: '12,000', per: '2,000', best: true },
+];
+---
+<section style="background:#fff;padding:clamp(48px,7vw,88px) clamp(16px,4vw,48px);">
+  <div style="max-width:880px;margin:0 auto;">
+    <h2 style="font-family:'Prompt',sans-serif;font-weight:700;font-size:clamp(23px,3.8vw,36px);line-height:1.25;margin:0 0 10px;color:#2A2521;">ราคาคอร์สฝึกสุนัขถึงบ้าน โซน{zone}</h2>
+    <p style="font-size:calc(16px * var(--fs, 1));line-height:1.8;color:#5a5249;margin:0 0 24px;max-width:60ch;">ฝึกถึงบ้าน ครั้งละ 45-60 นาที เจ้าของได้ลงมือเล่นเกมกับน้องเองทุกครั้ง</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 18px;">
+      {packages.map((p) => (
+        <div style={`background:#FBF8F1;border-radius:16px;padding:20px 20px 18px;border:${p.best ? '2px solid #F4C13C' : '1px solid #e6dccb'};position:relative;`}>
+          {p.best && <span style="position:absolute;top:-11px;left:18px;background:#F4C13C;color:#20302F;font-weight:700;font-size:calc(12px * var(--fs, 1));padding:3px 12px;border-radius:999px;">คุ้มสุด</span>}
+          <div style="font-family:'Prompt',sans-serif;font-weight:700;color:#0E6360;font-size:calc(15px * var(--fs, 1));">{p.name} · {p.sessions}</div>
+          <div style="font-family:'Prompt',sans-serif;font-weight:700;color:#20302F;font-size:clamp(26px,4vw,32px);line-height:1.2;margin:6px 0 2px;">{p.total} <span style="font-size:calc(15px * var(--fs, 1));font-weight:600;">บาท</span></div>
+          <div style="font-size:calc(14px * var(--fs, 1));color:#6b6157;">เฉลี่ยครั้งละ {p.per} บาท</div>
+        </div>
+      ))}
+    </div>
+
+    <p style="font-size:calc(15px * var(--fs, 1));line-height:1.8;color:#5a5249;margin:0 0 8px;">ฝึกครั้งเดียว 3,500 บาท · หมาตัวที่สองในบ้านเดียวกัน ลด 50% ของราคาคอร์ส</p>
+    <p style="margin:0 0 28px;"><a href="/course" style="color:#0E6360;font-weight:700;font-size:calc(15px * var(--fs, 1));">ดูรายละเอียดแต่ละแพ็กเกจ →</a></p>
+
+    <div style="background:#E3F1EF;border-radius:18px;padding:22px 22px 24px;">
+      <p style="font-family:'Prompt',sans-serif;font-weight:700;font-size:calc(18px * var(--fs, 1));line-height:1.5;color:#0E6360;margin:0 0 6px;">บ้านอยู่โซน{zone} ครูไปประเมินน้องให้ฟรีถึงบ้าน</p>
+      <p style="font-size:calc(15px * var(--fs, 1));line-height:1.7;color:#20302F;margin:0 0 16px;">ยังไม่แน่ใจว่าแพ็กเกจไหนเหมาะกับน้อง ให้ครูไปดูน้องก่อนได้ กรอกฟอร์มสั้น ๆ แล้วส่งเข้า LINE ครูจะติดต่อกลับเพื่อนัดวัน</p>
+      <a href="/free-assessment" class="btn-gold" style="display:inline-flex;font-size:calc(16px * var(--fs, 1));padding:13px 26px;">จองประเมินฟรีถึงบ้าน</a>
+    </div>
+  </div>
+</section>
