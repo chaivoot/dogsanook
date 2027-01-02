@@ -4,7 +4,10 @@ description: "ฝึกหมาที่บ้านต้องเริ่ม
 category: "แนวคิดการฝึก"
 group: "method"
 pubDate: 2027-01-02
-draft: true
+heroImage: "/uploads/home-dog-training-5-steps-leash-walk.jpg"
+heroAlt: "สุนัขพันธุ์ดัชชุนขนสีน้ำตาลแดง เดินข้างขาเจ้าของด้วยสายจูงหย่อน เงยหน้ามองเจ้าของอย่างมีความสุข"
+heroRatio: "4/3"
+draft: false
 ---
 
 หลายคนถามว่า ทำไมครูถึงเลือกไปฝึกหมาที่บ้าน ไม่ให้พาน้องไปฝึกที่สนามหรือที่โรงเรียน
