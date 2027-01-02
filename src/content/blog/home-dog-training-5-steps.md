@@ -4,8 +4,8 @@ description: "ฝึกหมาที่บ้านต้องเริ่ม
 category: "แนวคิดการฝึก"
 group: "method"
 pubDate: 2027-01-02
-heroImage: "/uploads/home-dog-training-5-steps-leash-walk.jpg"
-heroAlt: "สุนัขพันธุ์ดัชชุนขนสีน้ำตาลแดง เดินข้างขาเจ้าของด้วยสายจูงหย่อน เงยหน้ามองเจ้าของอย่างมีความสุข"
+heroImage: "/uploads/home-dog-training-5-steps-harness-walk.jpg"
+heroAlt: "สุนัขพันธุ์ดัชชุนขนสีน้ำตาลแดง ใส่ฮาร์เนส เดินข้างขาเจ้าของด้วยสายจูงหย่อนที่คล้องกับฮาร์เนส เงยหน้ามองเจ้าของอย่างมีความสุข"
 heroRatio: "4/3"
 draft: false
 ---
